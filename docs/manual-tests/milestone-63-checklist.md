@@ -2,7 +2,7 @@
 
 ## Hertest met één invoerveld
 
-De gebruiker heeft de versie met één invoerveld op 11 november 2026 geaccepteerd. De afvinkingen van de vorige build staan hieronder bij de oorspronkelijke hertest.
+De gebruiker heeft de versie met één invoerveld op 11 november 2026 geaccepteerd en PR #65 dezelfde dag gemerged. De afvinkingen van de vorige build staan hieronder bij de oorspronkelijke test.
 
 Open `Builds\Debug\Saga.exe`, versie **2026.11.11.3** van **11 november 2026 om 15:53:37** (Europe/Amsterdam). **1.255 geautomatiseerde tests en 34 WPF-proeven zijn geslaagd.** De build heeft 0 waarschuwingen en 0 fouten. De invoer is in beide thema’s bij minimale venstergrootte gecontroleerd.
 
