@@ -13,7 +13,8 @@ public static class AuthorDuplicateFinder
 {
     private sealed record Name(AuthorSummary Author, string Surname, string[] Given, string Search);
     private static readonly HashSet<string> Prefixes = ["van", "de", "den", "der", "ten", "ter", "von", "da", "di", "la", "le", "du", "dos", "del"];
-    public static AuthorDuplicateResult Find(IReadOnlyList<AuthorSummary> authors, string query = "", int limit = 1000, CancellationToken token = default)
+    public static AuthorDuplicateResult Find(IReadOnlyList<AuthorSummary> authors, string query = "", int limit = 1000, CancellationToken token = default,
+        IReadOnlySet<AuthorExclusionPair>? excluded = null)
     {
         ArgumentOutOfRangeException.ThrowIfLessThan(limit, 1);
         token.ThrowIfCancellationRequested();
@@ -38,6 +39,7 @@ public static class AuthorDuplicateFinder
                     if (filter.Length > 0 && !left.Search.Contains(filter, StringComparison.Ordinal) && !right.Search.Contains(filter, StringComparison.Ordinal)) continue;
                     var reason = Compare(left, right);
                     if (reason is null) continue;
+                    if (excluded?.Contains(AuthorExclusionPair.Create(left.Author.Id, right.Author.Id)) == true) continue;
                     if (result.Count == limit) return new(result, true);
                     result.Add(new(left.Author, right.Author, reason.Value));
                 }

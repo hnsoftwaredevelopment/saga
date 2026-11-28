@@ -48,6 +48,21 @@ namespace EbookManager.Infrastructure.Persistence.Migrations
                     b.ToTable("Authors", (string)null);
                 });
 
+            modelBuilder.Entity("EbookManager.Infrastructure.Persistence.Entities.AuthorExclusionEntity", b =>
+                {
+                    b.Property<Guid>("FirstAuthorId")
+                        .HasColumnType("TEXT");
+
+                    b.Property<Guid>("SecondAuthorId")
+                        .HasColumnType("TEXT");
+
+                    b.HasKey("FirstAuthorId", "SecondAuthorId");
+
+                    b.HasIndex("SecondAuthorId");
+
+                    b.ToTable("AuthorExclusions", (string)null);
+                });
+
             modelBuilder.Entity("EbookManager.Infrastructure.Persistence.Entities.BookAuthorEntity", b =>
                 {
                     b.Property<Guid>("BookId")
@@ -439,6 +454,21 @@ namespace EbookManager.Infrastructure.Persistence.Migrations
                         .IsUnique();
 
                     b.ToTable("Tags", (string)null);
+                });
+
+            modelBuilder.Entity("EbookManager.Infrastructure.Persistence.Entities.AuthorExclusionEntity", b =>
+                {
+                    b.HasOne("EbookManager.Infrastructure.Persistence.Entities.AuthorEntity", null)
+                        .WithMany()
+                        .HasForeignKey("FirstAuthorId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("EbookManager.Infrastructure.Persistence.Entities.AuthorEntity", null)
+                        .WithMany()
+                        .HasForeignKey("SecondAuthorId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
                 });
 
             modelBuilder.Entity("EbookManager.Infrastructure.Persistence.Entities.BookAuthorEntity", b =>
