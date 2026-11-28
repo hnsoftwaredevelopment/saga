@@ -1,4 +1,15 @@
-# Milestone 63 — serie wijzigen
+# Milestone 64 — verschillende auteurs onthouden
+
+- [x] Afbakening goedgekeurd en geregistreerd in [KAN-158](https://hnsoftwaredevelopment.atlassian.net/browse/KAN-158).
+- [x] Bibliotheekopslag, filtering en herstellen gebouwd.
+- [x] Eigen review, 1.264 tests en 35 WPF-proeven geslaagd. Debug **2026.11.28.7** met 0 waarschuwingen en 0 fouten.
+- [x] Documentatie gespiegeld naar Obsidian. M64 staat in Excel op Te testen.
+- [ ] Gebruiker voert [checklist 64](../docs/manual-tests/milestone-64-checklist.md) uit.
+- [ ] Gebruiker mergt de PR.
+
+## Historie — Milestone 63 geaccepteerd en gemerged
+
+### Milestone 63 — serie wijzigen
 
 - [x] Afbakening goedgekeurd. Bestaande en nieuwe bestemming, met behoud van nummers.
 - [x] Voorstel, overlapcontrole, opslag en directe actualisatie gebouwd.
