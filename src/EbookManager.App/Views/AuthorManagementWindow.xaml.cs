@@ -141,7 +141,7 @@ public partial class AuthorManagementWindow : Window
     {
         searchDelay?.Cancel();
         if (!viewModel.CanFindDuplicates || !await ResolvePendingChangesAsync()) return;
-        var duplicates = new AuthorDuplicatesViewModel(viewModel.CreateDuplicateIndex(), Text);
+        var duplicates = new AuthorDuplicatesViewModel(viewModel.CreateDuplicateIndex(), Text, viewModel.AuthorExclusions);
         var window = new AuthorDuplicatesWindow(duplicates, viewModel) { Owner = this };
         window.ShowDialog();
         if (window.HasMerged) await ClearMergedAuthorQueryAsync();

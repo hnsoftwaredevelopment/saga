@@ -4,6 +4,12 @@ Afronding 31 oktober 2026: de gebruiker heeft het samenvoegen van series opnieuw
 
 ## Status
 
+De gebruiker heeft Milestone 64 op 28 november 2026 getest en geaccepteerd. Afronding via [PR #66](https://github.com/hnsoftwaredevelopment/saga/pull/66).
+
+Milestone 64 voegt **Verschillende auteurs** toe aan de duplicaatvoorstellen. Saga onthoudt het paar per bibliotheek en toont het bij **Genegeerde auteursparen tonen**. Daar kun je de keuze herstellen. Zie de [specificatie](../superpowers/specs/2026-11-28-saga-milestone-64-author-exclusions-design.md), [checklist 64](../manual-tests/milestone-64-checklist.md) en [KAN-158](https://hnsoftwaredevelopment.atlassian.net/browse/KAN-158).
+
+## Historie — Milestone 54
+
 Milestone 54 is na de gebruikersfeedback goedgekeurd en gebouwd op de inmiddels gemergede PR #55 (main 3377d8e). Duplicaten zoeken toont mogelijke naamparen met aantallen en reden; de nieuwe vergelijking toont beschikbare foto's, volledige biografieën en websites naast het zichtbare resultaat. De gebruiker kiest zelf wat overblijft; opslag gebruikt de bestaande veilige samenvoeging. **1099 tests en 25 WPF-scenario's slagen**. De gebruiker heeft de gehele slice, inclusief de zoekveldcorrectie, [geaccepteerd](../manual-tests/milestone-54-checklist.md). De UI-/icoonharmonisatie is uitdrukkelijk voor later. PR #56 is gemerged.
 
 Reviewcorrectie 31 oktober 2026: CodeRabbit-opmerking 4428707720 is eerst falend gereproduceerd in de echte WPF-proef. ComparisonCards gebruikt nu doorlopende Tab-navigatie; alle acht bronknoppen op twee auteurskaarten zijn bereikbaar en Tab gaat daarna naar de resultaatkeuzes. 1099 tests en 26 WPF-proeven slagen. Schone tussentijdse PR #56-build 2026.10.31.3 van 31 oktober 00:06:12 Europe/Amsterdam, 0 waarschuwingen/fouten. De correctie wordt ook in vervolg-PR #57 meegenomen; de uiteindelijke gecombineerde testbuild wordt daar geregistreerd.

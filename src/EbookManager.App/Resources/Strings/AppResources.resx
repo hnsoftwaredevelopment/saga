@@ -723,5 +723,12 @@ No conflicting data was overwritten. Resolve the reported file or OneDrive probl
   <data name="SeriesMoveNameExists" xml:space="preserve"><value>This series already exists. Reopen the proposal to choose it.</value></data>
   <data name="SeriesMoveTarget" xml:space="preserve"><value>Destination series</value></data>
   <data name="SeriesMoveUseNew" xml:space="preserve"><value>Use this name for a new series</value></data>
+  <data name="AuthorDifferent" xml:space="preserve"><value>Different authors</value></data>
+  <data name="AuthorIgnoredShow" xml:space="preserve"><value>Show ignored author pairs</value></data>
+  <data name="AuthorIgnoredRestore" xml:space="preserve"><value>Show this pair again</value></data>
+  <data name="AuthorDifferentSaved" xml:space="preserve"><value>These authors will no longer be suggested as duplicates.</value></data>
+  <data name="AuthorIgnoredRestored" xml:space="preserve"><value>This author pair can be suggested again.</value></data>
+  <data name="AuthorIgnoredFailed" xml:space="preserve"><value>The choice could not be saved. Refresh and try again.</value></data>
+  <data name="AuthorIgnoredCount" xml:space="preserve"><value>Ignored author pairs: {0}.</value></data>
 </root>
 

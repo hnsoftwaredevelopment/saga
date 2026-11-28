@@ -1003,5 +1003,12 @@ Es wurden keine in Konflikt stehenden Daten überschrieben. Beheben Sie das geme
   <data name="SeriesMoveNameExists" xml:space="preserve"><value>Diese Reihe existiert bereits. Öffnen Sie die Vorschau erneut, um sie auszuwählen.</value></data>
   <data name="SeriesMoveTarget" xml:space="preserve"><value>Zielreihe</value></data>
   <data name="SeriesMoveUseNew" xml:space="preserve"><value>Diesen Namen für eine neue Reihe verwenden</value></data>
+  <data name="AuthorDifferent" xml:space="preserve"><value>Verschiedene Autoren</value></data>
+  <data name="AuthorIgnoredShow" xml:space="preserve"><value>Ignorierte Autorenpaare anzeigen</value></data>
+  <data name="AuthorIgnoredRestore" xml:space="preserve"><value>Dieses Paar wieder vorschlagen</value></data>
+  <data name="AuthorDifferentSaved" xml:space="preserve"><value>Diese Autoren werden künftig als verschiedene Personen behandelt.</value></data>
+  <data name="AuthorIgnoredRestored" xml:space="preserve"><value>Dieses Autorenpaar kann wieder vorgeschlagen werden.</value></data>
+  <data name="AuthorIgnoredFailed" xml:space="preserve"><value>Die Auswahl konnte nicht gespeichert werden. Aktualisieren Sie die Liste und versuchen Sie es erneut.</value></data>
+  <data name="AuthorIgnoredCount" xml:space="preserve"><value>Ignorierte Autorenpaare: {0}.</value></data>
 </root>
 

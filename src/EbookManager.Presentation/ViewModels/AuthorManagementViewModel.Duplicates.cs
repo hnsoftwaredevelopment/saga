@@ -1,4 +1,5 @@
 using EbookManager.Application.Authors;
+using EbookManager.Domain.Abstractions;
 using EbookManager.Domain.Authors;
 
 namespace EbookManager.Presentation.ViewModels;
@@ -8,6 +9,7 @@ public sealed partial class AuthorManagementViewModel
     private AuthorMergePreview? candidatePreview;
     public bool CanFindDuplicates => CanChooseAuthors && mergeService is not null;
     public IAuthorDuplicateIndex CreateDuplicateIndex() => new AuthorDuplicateSearchService(repository);
+    public IAuthorExclusionRepository? AuthorExclusions => repository as IAuthorExclusionRepository;
 
     public async Task<AuthorMergePreview?> PreviewCandidateAsync(AuthorDuplicateCandidate candidate)
     {

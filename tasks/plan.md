@@ -1,4 +1,14 @@
-# Milestone 60 — een serie afsplitsen
+# Milestone 64 — verschillende auteurs onthouden
+
+Op 28 november 2026 goedgekeurd, getest en geaccepteerd. De gebruiker heeft toestemming gegeven om PR #66 te mergen. Jira [KAN-158](https://hnsoftwaredevelopment.atlassian.net/browse/KAN-158), basis gemergede PR #65 met afsluitnotitie 83dbef0.
+
+1. Canonieke auteursparen in de actieve bibliotheek bewaren en herstellen met een database-upgrade.
+2. Genegeerde paren vóór de zoeklimiet uitsluiten en in het duplicatenvenster laten beheren.
+3. Opslag en WPF-bediening verifiëren, Debug-build en checklist opleveren, Jira en het bestaande Excel-overzicht bijwerken.
+
+## Historie — Milestone 60
+
+### Milestone 60 — een serie afsplitsen
 
 De gebruiker keurde de scope op 10 november 2026 goed. Basis is de gemergede PR #61 en de lokale afsluitcommit voor M59. Zie de [specificatie](../docs/superpowers/specs/2026-11-10-saga-milestone-60-series-split-design.md).
 

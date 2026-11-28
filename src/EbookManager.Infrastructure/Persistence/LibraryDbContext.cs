@@ -9,6 +9,7 @@ public sealed class LibraryDbContext(DbContextOptions<LibraryDbContext> options)
 {
     public DbSet<BookEntity> Books => Set<BookEntity>();
     public DbSet<AuthorEntity> Authors => Set<AuthorEntity>();
+    public DbSet<AuthorExclusionEntity> AuthorExclusions => Set<AuthorExclusionEntity>();
     public DbSet<BookAuthorEntity> BookAuthors => Set<BookAuthorEntity>();
     public DbSet<TagEntity> Tags => Set<TagEntity>();
     public DbSet<BookTagEntity> BookTags => Set<BookTagEntity>();
@@ -50,6 +51,14 @@ public sealed class LibraryDbContext(DbContextOptions<LibraryDbContext> options)
             author.Property(x => x.Name).IsRequired();
             author.Property(x => x.NormalizedName).IsRequired();
             author.HasIndex(x => x.NormalizedName).IsUnique();
+        });
+
+        modelBuilder.Entity<AuthorExclusionEntity>(exclusion =>
+        {
+            exclusion.ToTable("AuthorExclusions");
+            exclusion.HasKey(row => new { row.FirstAuthorId, row.SecondAuthorId });
+            exclusion.HasOne<AuthorEntity>().WithMany().HasForeignKey(row => row.FirstAuthorId).OnDelete(DeleteBehavior.Cascade);
+            exclusion.HasOne<AuthorEntity>().WithMany().HasForeignKey(row => row.SecondAuthorId).OnDelete(DeleteBehavior.Cascade);
         });
 
         modelBuilder.Entity<BookAuthorEntity>(bookAuthor =>
