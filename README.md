@@ -4,7 +4,9 @@ Native Windows desktop ebook library manager built with .NET 10, WPF, SQLite, Co
 
 ## Current Status
 
-Milestone 64 was tested and accepted by the user on 28 November 2026. See [PR #66](https://github.com/hnsoftwaredevelopment/saga/pull/66). The review follow-up keeps the latest search text after excluding or restoring an author pair; all 35 WPF checks pass.
+Milestone 64 was tested and accepted by the user on 28 November 2026 and merged in [PR #66](https://github.com/hnsoftwaredevelopment/saga/pull/66). The review follow-up keeps the latest search text after excluding or restoring an author pair; all 35 WPF checks pass.
+
+All 37 remaining roadmap slices are registered as Jira stories under Saga. See the [backlog and Jira links](docs/jira-backlog.md). The existing progress workbook remains at 66 Done and 37 Todo; future scope is confirmed one slice at a time.
 
 Milestone 64 adds **Different authors** to author duplicate suggestions. Saga remembers the chosen pair in the active library. **Show ignored author pairs** lets you find and restore a choice. See the [manual checklist](docs/manual-tests/milestone-64-checklist.md) and [KAN-158](https://hnsoftwaredevelopment.atlassian.net/browse/KAN-158).
 

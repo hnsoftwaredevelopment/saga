@@ -3,9 +3,13 @@
 - [x] Afbakening goedgekeurd en geregistreerd in [KAN-158](https://hnsoftwaredevelopment.atlassian.net/browse/KAN-158).
 - [x] Bibliotheekopslag, filtering en herstellen gebouwd.
 - [x] Eigen review, 1.264 tests en 35 WPF-proeven geslaagd. Debug **2026.11.28.7** met 0 waarschuwingen en 0 fouten.
-- [x] Documentatie gespiegeld naar Obsidian. Gebruikersacceptatie vastgelegd; M64 wordt in Excel afgerond na de merge.
+- [x] Documentatie gespiegeld naar Obsidian. M64 staat in Excel op Done / Afgerond; 66 Done en 37 Todo.
 - [x] Gebruiker heeft checklist 64 op 28 november 2026 getest en de slice geaccepteerd.
-- [x] Gebruiker heeft toestemming gegeven om PR #66 te mergen.
+- [x] Gebruiker heeft toestemming gegeven om PR #66 te mergen; de merge is op 28 november 2026 uitgevoerd en gecontroleerd.
+
+## Backlog in Jira
+
+Alle 37 openstaande functionele slices staan op Nog doen onder Saga. Zie [het Jira-overzicht](../docs/jira-backlog.md) en [de registratie](jira-backlog.json). De registratie zelf is KAN-261 en telt niet als nieuwe functionele slice. Subtaken worden bij de concrete afbakening toegevoegd.
 
 ## Historie — Milestone 63 geaccepteerd en gemerged
 
