@@ -1,6 +1,6 @@
 # Milestone 64 — verschillende auteurs onthouden
 
-Goedgekeurd op 28 november 2026. Jira [KAN-158](https://hnsoftwaredevelopment.atlassian.net/browse/KAN-158), basis gemergede PR #65 met afsluitnotitie 83dbef0.
+Op 28 november 2026 goedgekeurd, getest en geaccepteerd. De gebruiker heeft toestemming gegeven om PR #66 te mergen. Jira [KAN-158](https://hnsoftwaredevelopment.atlassian.net/browse/KAN-158), basis gemergede PR #65 met afsluitnotitie 83dbef0.
 
 1. Canonieke auteursparen in de actieve bibliotheek bewaren en herstellen met een database-upgrade.
 2. Genegeerde paren vóór de zoeklimiet uitsluiten en in het duplicatenvenster laten beheren.

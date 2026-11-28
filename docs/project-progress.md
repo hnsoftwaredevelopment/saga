@@ -23,4 +23,4 @@ Milestone 62: pipeline-item P26 is uitgevoerd als **Tags toevoegen aan geselecte
 
 Milestone 63 is op 11 november 2026 geaccepteerd met één invoerveld voor de doelserie. De gebruiker heeft PR #65 dezelfde dag gemerged. M63 staat op Done / Afgerond. Het overzicht telt 65 Done en 38 Todo van 103 slices, afgerond 63% en 37%.
 
-Milestone 64 is op 28 november 2026 goedgekeurd als vervolg op pipeline-item P20. **Verschillende auteurs onthouden** wordt gevolgd in Jira [KAN-158](https://hnsoftwaredevelopment.atlassian.net/browse/KAN-158). De handmatige acceptatie staat open. Het bestaande Excel-overzicht behoudt 65 Done en 38 Todo van 103 slices tot acceptatie.
+Milestone 64 is op 28 november 2026 goedgekeurd als vervolg op pipeline-item P20. **Verschillende auteurs onthouden** wordt gevolgd in Jira [KAN-158](https://hnsoftwaredevelopment.atlassian.net/browse/KAN-158). De gebruiker heeft de slice op 28 november 2026 getest en geaccepteerd en toestemming gegeven om PR #66 te mergen. M64 telt als Done: 66 Done en 37 Todo van 103 slices, afgerond 64% en 36%.

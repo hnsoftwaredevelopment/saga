@@ -4,6 +4,8 @@ Afronding 31 oktober 2026: de gebruiker heeft het samenvoegen van series opnieuw
 
 ## Status
 
+De gebruiker heeft Milestone 64 op 28 november 2026 getest en geaccepteerd. Afronding via [PR #66](https://github.com/hnsoftwaredevelopment/saga/pull/66).
+
 Milestone 64 voegt **Verschillende auteurs** toe aan de duplicaatvoorstellen. Saga onthoudt het paar per bibliotheek en toont het bij **Genegeerde auteursparen tonen**. Daar kun je de keuze herstellen. Zie de [specificatie](../superpowers/specs/2026-11-28-saga-milestone-64-author-exclusions-design.md), [checklist 64](../manual-tests/milestone-64-checklist.md) en [KAN-158](https://hnsoftwaredevelopment.atlassian.net/browse/KAN-158).
 
 ## Historie — Milestone 54

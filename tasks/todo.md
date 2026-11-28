@@ -3,7 +3,7 @@
 - [x] Afbakening goedgekeurd en geregistreerd in [KAN-158](https://hnsoftwaredevelopment.atlassian.net/browse/KAN-158).
 - [x] Bibliotheekopslag, filtering en herstellen gebouwd.
 - [x] Eigen review, 1.264 tests en 35 WPF-proeven geslaagd. Debug **2026.11.28.7** met 0 waarschuwingen en 0 fouten.
-- [x] Documentatie gespiegeld naar Obsidian. M64 staat in Excel op Te testen.
+- [x] Documentatie gespiegeld naar Obsidian. Gebruikersacceptatie vastgelegd; M64 wordt in Excel afgerond na de merge.
 - [x] Gebruiker heeft checklist 64 op 28 november 2026 getest en de slice geaccepteerd.
 - [x] Gebruiker heeft toestemming gegeven om PR #66 te mergen.
 
