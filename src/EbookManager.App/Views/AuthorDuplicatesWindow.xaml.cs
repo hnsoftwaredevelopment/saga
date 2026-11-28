@@ -17,7 +17,7 @@ public partial class AuthorDuplicatesWindow : Window
         this.manager = manager;
         InitializeComponent(); DataContext = viewModel;
         Loaded += async (_, _) => { SearchBox.Focus(); await viewModel.ReloadAsync(); };
-        Closing += (_, args) => { if (manager.IsBusy) args.Cancel = true; };
+        Closing += (_, args) => { if (manager.IsBusy || viewModel.IsComparing) args.Cancel = true; };
         Closed += (_, _) => { lifetime.Cancel(); searchDelay?.Cancel(); searchDelay?.Dispose(); lifetime.Dispose(); viewModel.Dispose(); };
     }
     private async void SearchChanged(object sender, TextChangedEventArgs e)
@@ -55,6 +55,19 @@ public partial class AuthorDuplicatesWindow : Window
         viewModel.LastActionMessage = manager.StatusMessage;
         viewModel.LastActionIsError = manager.IsError;
         viewModel.Warnings = manager.RenameWarnings;
+    }
+    private async void ShowIgnoredClicked(object sender, RoutedEventArgs e)
+    {
+        searchDelay?.Cancel();
+        await viewModel.ReloadAsync(SearchBox.Text);
+        ShowIgnoredBox.Focus();
+    }
+    private async void ChangeExclusionClicked(object sender, RoutedEventArgs e)
+    {
+        searchDelay?.Cancel();
+        await viewModel.ChangeExclusionAsync();
+        if (viewModel.Candidates.Count > 0) CandidatesGrid.Focus();
+        else ShowIgnoredBox.Focus();
     }
     private async void RefreshClicked(object sender, RoutedEventArgs e)
     { searchDelay?.Cancel(); await viewModel.ReloadAsync(SearchBox.Text); }

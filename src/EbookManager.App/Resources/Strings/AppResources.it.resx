@@ -1003,5 +1003,12 @@ Nessun dato in conflitto è stato sovrascritto. Risolvi il problema segnalato re
   <data name="SeriesMoveNameExists" xml:space="preserve"><value>Questa serie esiste già. Riapri l’anteprima per sceglierla.</value></data>
   <data name="SeriesMoveTarget" xml:space="preserve"><value>Serie di destinazione</value></data>
   <data name="SeriesMoveUseNew" xml:space="preserve"><value>Usa questo nome per una nuova serie</value></data>
+  <data name="AuthorDifferent" xml:space="preserve"><value>Autori diversi</value></data>
+  <data name="AuthorIgnoredShow" xml:space="preserve"><value>Mostra coppie di autori ignorate</value></data>
+  <data name="AuthorIgnoredRestore" xml:space="preserve"><value>Suggerisci di nuovo questa coppia</value></data>
+  <data name="AuthorDifferentSaved" xml:space="preserve"><value>Questi autori verranno ricordati come persone diverse.</value></data>
+  <data name="AuthorIgnoredRestored" xml:space="preserve"><value>Questa coppia di autori potrà essere suggerita di nuovo.</value></data>
+  <data name="AuthorIgnoredFailed" xml:space="preserve"><value>Impossibile salvare la scelta. Aggiorna l’elenco e riprova.</value></data>
+  <data name="AuthorIgnoredCount" xml:space="preserve"><value>Coppie di autori ignorate: {0}.</value></data>
 </root>
 

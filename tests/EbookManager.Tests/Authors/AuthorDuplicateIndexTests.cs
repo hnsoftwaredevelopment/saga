@@ -9,6 +9,49 @@ namespace EbookManager.Tests.Authors;
 public sealed class AuthorDuplicateIndexTests
 {
     [Fact]
+    public async Task Different_authors_survive_reload_and_can_be_restored_after_a_failed_attempt()
+    {
+        var source = new Pages();
+        var exclusions = new Exclusions();
+        using var vm = new AuthorDuplicatesViewModel(new AuthorDuplicateSearchService(source), key => key, exclusions);
+        await vm.ReloadAsync("Nowee");
+        vm.Selected = vm.Candidates.Single();
+        await vm.ChangeExclusionAsync();
+        vm.Candidates.Should().BeEmpty();
+        await vm.ReloadAsync();
+        vm.Candidates.Should().BeEmpty();
+        vm.ShowIgnored = true;
+        await vm.SearchAsync("");
+        vm.Candidates.Should().ContainSingle();
+        vm.Selected = vm.Candidates.Single();
+        vm.CanCompare.Should().BeFalse();
+        vm.CanRestore.Should().BeTrue();
+        exclusions.Fail = true;
+        await vm.ChangeExclusionAsync();
+        vm.LastActionIsError.Should().BeTrue();
+        exclusions.Pairs.Should().ContainSingle();
+        exclusions.Fail = false;
+        await vm.ChangeExclusionAsync();
+        vm.Candidates.Should().BeEmpty();
+        vm.ShowIgnored = false;
+        await vm.SearchAsync("Nowee");
+        vm.Candidates.Should().ContainSingle();
+    }
+
+    private sealed class Exclusions : IAuthorExclusionRepository
+    {
+        public HashSet<AuthorExclusionPair> Pairs { get; } = [];
+        public bool Fail;
+        public Task<IReadOnlyList<AuthorExclusionPair>> LoadExclusionsAsync(CancellationToken token) => Task.FromResult<IReadOnlyList<AuthorExclusionPair>>(Pairs.ToArray());
+        public Task<bool> ExcludeAsync(AuthorExclusionPair pair, CancellationToken token) { Pairs.Add(pair); return Task.FromResult(true); }
+        public Task RestoreAsync(AuthorExclusionPair pair, CancellationToken token)
+        {
+            if (Fail) throw new IOException("Test failure");
+            Pairs.Remove(pair);
+            return Task.CompletedTask;
+        }
+    }
+    [Fact]
     public async Task Reads_light_pages_beyond_500_without_profiles_books_or_photos()
     {
         var repository = new Pages();

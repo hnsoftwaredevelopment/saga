@@ -9,6 +9,8 @@
    <TextBlock Text="{loc:Loc AuthorDuplicatesHelp}" TextWrapping="Wrap" Margin="0,6,0,10" />
    <Label Content="{loc:Loc AuthorSearch}" Target="{Binding ElementName=SearchBox}" Foreground="{DynamicResource TextPrimaryBrush}" Padding="0,0,0,4" />
    <TextBox x:Name="SearchBox" TextChanged="SearchChanged" IsEnabled="{Binding CanSearch}" AutomationProperties.Name="{loc:Loc AuthorSearch}" />
+   <CheckBox x:Name="ShowIgnoredBox" Content="{loc:Loc AuthorIgnoredShow}" IsChecked="{Binding ShowIgnored}" IsEnabled="{Binding CanManageIgnored}"
+             Click="ShowIgnoredClicked" Margin="0,10,0,0" Foreground="{DynamicResource TextPrimaryBrush}" AutomationProperties.Name="{loc:Loc AuthorIgnoredShow}" />
   </StackPanel>
   <StackPanel DockPanel.Dock="Bottom" Margin="0,12,0,0">
    <TextBlock Text="{Binding StatusMessage}" TextWrapping="Wrap" Margin="0,0,0,6" AutomationProperties.LiveSetting="Polite">
@@ -22,11 +24,17 @@
     <ListBox ItemsSource="{Binding Warnings}" DisplayMemberPath="Title" MaxHeight="100" AutomationProperties.Name="{loc:Loc AuthorRenameWarningDetails}" />
    </Expander>
    <ProgressBar Height="3" IsIndeterminate="{Binding IsWorking}" Margin="0,6,0,10" />
-   <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+   <WrapPanel HorizontalAlignment="Right">
+    <Button x:Name="DifferentAuthorsButton" Content="{loc:Loc AuthorDifferent}" IsEnabled="{Binding CanChooseDifferent}" Click="ChangeExclusionClicked" MinWidth="130" Margin="0,0,8,4" AutomationProperties.Name="{loc:Loc AuthorDifferent}">
+      <Button.Style><Style TargetType="Button"><Style.Triggers><DataTrigger Binding="{Binding ShowIgnored}" Value="True"><Setter Property="Visibility" Value="Collapsed" /></DataTrigger></Style.Triggers></Style></Button.Style>
+    </Button>
+    <Button x:Name="RestoreAuthorsButton" Content="{loc:Loc AuthorIgnoredRestore}" IsEnabled="{Binding CanRestore}" Click="ChangeExclusionClicked" MinWidth="130" Margin="0,0,8,4" AutomationProperties.Name="{loc:Loc AuthorIgnoredRestore}">
+      <Button.Style><Style TargetType="Button"><Setter Property="Visibility" Value="Collapsed" /><Style.Triggers><DataTrigger Binding="{Binding ShowIgnored}" Value="True"><Setter Property="Visibility" Value="Visible" /></DataTrigger></Style.Triggers></Style></Button.Style>
+    </Button>
     <Button x:Name="CompareButton" Content="{loc:Loc AuthorDuplicatesCompare}" IsEnabled="{Binding CanCompare}" Click="CompareClicked" MinWidth="130" Margin="0,0,8,0" AutomationProperties.Name="{loc:Loc AuthorDuplicatesCompare}" />
     <Button Content="{loc:Loc AuthorDuplicatesRefresh}" IsEnabled="{Binding CanBrowse}" Click="RefreshClicked" MinWidth="90" Margin="0,0,8,0" />
     <Button Content="{loc:Loc Close}" IsCancel="True" Click="CloseClicked" MinWidth="90" />
-   </StackPanel>
+   </WrapPanel>
   </StackPanel>
   <DataGrid x:Name="CandidatesGrid" ItemsSource="{Binding Candidates}" SelectedItem="{Binding Selected}" IsEnabled="{Binding CanBrowse}"
    AutoGenerateColumns="False" IsReadOnly="True" CanUserAddRows="False" CanUserDeleteRows="False" SelectionMode="Single" SelectionUnit="FullRow"

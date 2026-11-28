@@ -723,5 +723,12 @@ Er zijn geen conflicterende gegevens overschreven. Los het gemelde bestands- of 
   <data name="SeriesMoveNameExists" xml:space="preserve"><value>Deze serie bestaat al. Open het voorstel opnieuw om haar te kiezen.</value></data>
   <data name="SeriesMoveTarget" xml:space="preserve"><value>Doelserie</value></data>
   <data name="SeriesMoveUseNew" xml:space="preserve"><value>Gebruik deze naam voor een nieuwe serie</value></data>
+  <data name="AuthorDifferent" xml:space="preserve"><value>Verschillende auteurs</value></data>
+  <data name="AuthorIgnoredShow" xml:space="preserve"><value>Genegeerde auteursparen tonen</value></data>
+  <data name="AuthorIgnoredRestore" xml:space="preserve"><value>Dit paar weer voorstellen</value></data>
+  <data name="AuthorDifferentSaved" xml:space="preserve"><value>Deze auteurs worden voortaan als verschillende auteurs onthouden.</value></data>
+  <data name="AuthorIgnoredRestored" xml:space="preserve"><value>Dit auteurspaar kan weer worden voorgesteld.</value></data>
+  <data name="AuthorIgnoredFailed" xml:space="preserve"><value>De keuze kon niet worden opgeslagen. Vernieuw en probeer het opnieuw.</value></data>
+  <data name="AuthorIgnoredCount" xml:space="preserve"><value>Genegeerde auteursparen: {0}.</value></data>
 </root>
 

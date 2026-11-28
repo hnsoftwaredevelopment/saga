@@ -6,6 +6,18 @@ namespace EbookManager.Tests.Authors;
 
 public sealed class AuthorDuplicateFinderTests
 {
+    [Fact]
+    public void Ignored_pairs_are_removed_before_the_limit_and_do_not_hide_other_pairs()
+    {
+        AuthorSummary[] authors = [Author("J. Nowee"), Author("J.Nowee"), Author("Johannes Nowee")];
+        var all = AuthorDuplicateFinder.Find(authors).Candidates;
+        var first = all[0];
+        HashSet<AuthorExclusionPair> ignored = [AuthorExclusionPair.Create(first.Second.Id, first.First.Id)];
+        var result = AuthorDuplicateFinder.Find(authors, limit: 2, excluded: ignored);
+        result.Candidates.Should().HaveCount(2);
+        result.Truncated.Should().BeFalse();
+        result.Candidates.Should().NotContain(row => AuthorExclusionPair.Create(row.First.Id, row.Second.Id) == ignored.Single());
+    }
     [Theory]
     [InlineData("J. Nowee", "J.Nowee", AuthorDuplicateReason.NameFormatting)]
     [InlineData("Nowee, J.", "J. Nowee", AuthorDuplicateReason.NameFormatting)]
