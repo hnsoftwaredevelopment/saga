@@ -39,9 +39,13 @@ internal static class AuthorDuplicateDiscoverySmoke
             var different = (Button)window.FindName("DifferentAuthorsButton");
             var ignored = (CheckBox)window.FindName("ShowIgnoredBox");
             var restore = (Button)window.FindName("RestoreAuthorsButton");
+            search.Text = "absent";
             different.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
             await WaitAsync(() => !vm.IsWorking && vm.Candidates.Count == 0); await IdleAsync();
+            Require(vm.Query == search.Text, "Excluding a pair must apply search text entered before the debounce completed.");
             Require(exclusions.Pairs.Count == 1 && state.Merges == 0 && ignored.IsKeyboardFocusWithin, "Different authors must save a pair and focus the overview without merging.");
+            search.Text = "Nowee";
+            await WaitAsync(() => !vm.IsWorking && vm.Query == search.Text); await IdleAsync();
             await vm.ReloadAsync();
             Require(vm.Candidates.Count == 0, "A reload must retain the choice.");
             ignored.IsChecked = true; ignored.RaiseEvent(new RoutedEventArgs(CheckBox.ClickEvent));

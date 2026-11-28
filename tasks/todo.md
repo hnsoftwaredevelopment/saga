@@ -4,8 +4,8 @@
 - [x] Bibliotheekopslag, filtering en herstellen gebouwd.
 - [x] Eigen review, 1.264 tests en 35 WPF-proeven geslaagd. Debug **2026.11.28.7** met 0 waarschuwingen en 0 fouten.
 - [x] Documentatie gespiegeld naar Obsidian. M64 staat in Excel op Te testen.
-- [ ] Gebruiker voert [checklist 64](../docs/manual-tests/milestone-64-checklist.md) uit.
-- [ ] Gebruiker mergt de PR.
+- [x] Gebruiker heeft checklist 64 op 28 november 2026 getest en de slice geaccepteerd.
+- [x] Gebruiker heeft toestemming gegeven om PR #66 te mergen.
 
 ## Historie — Milestone 63 geaccepteerd en gemerged
 

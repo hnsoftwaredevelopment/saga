@@ -66,6 +66,7 @@ public partial class AuthorDuplicatesWindow : Window
     {
         searchDelay?.Cancel();
         await viewModel.ChangeExclusionAsync();
+        if (IsLoaded && SearchBox.Text != viewModel.Query) await viewModel.SearchAsync(SearchBox.Text);
         if (viewModel.Candidates.Count > 0) CandidatesGrid.Focus();
         else ShowIgnoredBox.Focus();
     }
