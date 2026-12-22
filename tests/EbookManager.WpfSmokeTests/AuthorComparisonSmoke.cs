@@ -35,6 +35,19 @@ internal static class AuthorComparisonSmoke
             Require(cards.Items.Count == 2 && !vm.CanMerge, "Available source cards or required conflict choices are missing.");
             var sourceButtons = Descendants<Button>(cards).Where(button => button.DataContext is AuthorComparisonCard).ToArray();
             Require(sourceButtons.Length == 8, "Both comparison cards must expose four source actions.");
+            var copy = window.FindResource("MergePreviewCopyIconGeometry");
+            var merge = window.FindResource("MergePreviewMergeIconGeometry");
+            var confirm = (Button)window.FindName("ConfirmButton");
+            Require(!confirm.IsEnabled && Descendants<System.Windows.Shapes.Path>(confirm).Any(icon => icon.Data == merge),
+                "Conflicting values must block the merge action with the book merge icon.");
+            foreach (var button in sourceButtons)
+            {
+                Require(Descendants<System.Windows.Shapes.Path>(button).Any(icon => icon.Data == copy) &&
+                        button.ToolTip is string tip && tip.Length > 0 && new ButtonAutomationPeer(button).GetName() == tip,
+                    "Each source action needs the book copy icon and a localized accessible name.");
+                Require(button.TranslatePoint(new Point(), window).X > ((ComboBox)window.FindName("TargetBox")).TranslatePoint(new Point(), window).X,
+                    "The copy arrow must point towards the result.");
+            }
             sourceButtons[0].Focus();
             var visited = new HashSet<Button>();
             for (var step = 0; step < 40; step++)
@@ -70,6 +83,14 @@ internal static class AuthorComparisonSmoke
                     { Source = new Uri($"pack://application:,,,/Saga;component/Resources/Styles/Themes/{theme}Theme.xaml") };
                     window.UpdateLayout(); await IdleAsync(); Capture(window, Path.Combine(directory, $"author-comparison-{theme}.png"));
                 }
+            window.Width = window.MinWidth;
+            window.Height = window.MinHeight;
+            await IdleAsync();
+            cards.ScrollIntoView(vm.ComparisonAuthors[1]);
+            await IdleAsync();
+            await Choose(second.Id, "AuthorComparisonUseBiography");
+            Require(confirm.IsEnabled && vm.Selection == new AuthorMergeSelection(second.Id, second.Id, second.Id, first.Id),
+                "Scrolling to a different source at minimum size must preserve other field choices.");
             Console.WriteLine("PASS: side-by-side author values/photos and real source buttons produce explicit result choices with bounded photo loading.");
         }
         finally
