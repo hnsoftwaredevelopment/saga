@@ -1,11 +1,11 @@
 # Milestone 65 — auteurs vergelijken zoals boeken
 
-[Saga P16 / KAN-274](https://hnsoftwaredevelopment.atlassian.net/browse/KAN-274) is goedgekeurd voor uitvoering vanaf main na PR #66.
+[Saga P16 / KAN-274](https://hnsoftwaredevelopment.atlassian.net/browse/KAN-274) is afgerond op 22 december 2026.
 
 - [x] Goedgekeurde scope uitgevoerd onder KAN-441 en KAN-442.
 - [x] Eigen review, geautomatiseerde tests en WPF-controles uitgevoerd.
-- [ ] Gebruiker voert [checklist 65](../docs/manual-tests/milestone-65-checklist.md) uit.
-- [ ] Na expliciet akkoord mergen en de bestaande P16-rij afronden in Excel.
+- [x] Gebruiker heeft de [acceptatietest](../docs/manual-tests/milestone-65-checklist.md) uitgevoerd en de merge goedgekeurd.
+- [x] [PR #68](https://github.com/hnsoftwaredevelopment/saga/pull/68) is gemerged. P16 staat als M65 op Done / Afgerond in Excel. De telling is 67 Done en 36 Todo.
 
 ## Historie — Milestone 64 — verschillende auteurs onthouden
 

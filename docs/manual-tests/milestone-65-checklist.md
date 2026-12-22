@@ -2,6 +2,8 @@
 
 [Saga P16 / KAN-274](https://hnsoftwaredevelopment.atlassian.net/browse/KAN-274) · Debug 2026.12.22.6 · 22 december 2026
 
+## Herhaalbare controles voor regressietests
+
 Start `Builds/Debug/Saga.exe`. Gebruik voor de laatste stap een testbibliotheek met drie vermeldingen van dezelfde auteur, verschillende websites en foto’s, een lange biografie en een boek met een mede-auteur.
 
 - [ ] Open **Auteurs beheren → Duplicaten zoeken** en vergelijk een paar. Links zie je het resultaat, rechts de oorspronkelijke namen, boekaantallen en profielgegevens. Vergelijk de pijlen en veldindeling met die bij dubbele boeken.
@@ -12,4 +14,4 @@ Start `Builds/Debug/Saga.exe`. Gebruik voor de laatste stap een testbibliotheek 
 - [ ] Selecteer in Auteurs beheren drie auteurs en kies samenvoegen. Schuif horizontaal naar de derde auteur en neem diens biografie over. De andere keuzes blijven staan.
 - [ ] Bevestig alleen in de testbibliotheek. Open de bibliotheek opnieuw. Controleer de behouden naam, foto, website en biografie, alle unieke boeken en de mede-auteur.
 
-Handmatige acceptatie en toestemming voor de merge staan nog open.
+De gebruiker heeft Milestone 65 op 22 december 2026 getest, bevestigd dat alles naar behoren werkt en toestemming gegeven voor de merge. [PR #68](https://github.com/hnsoftwaredevelopment/saga/pull/68) is die dag gemerged.

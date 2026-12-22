@@ -4,6 +4,12 @@ Het door de gebruiker geaccepteerde Excel-overzicht staat lokaal in `artifacts\o
 
 Werk het bestaande bestand gericht bij aan het begin en einde van een slice en bij gebruikersacceptatie/merge. Behoud gebruikerswijzigingen, Excel-tabel, filters, formules, validaties en de grafiek. Bouw het overzicht niet opnieuw op vanuit een oude dataset. De tabbladen zijn **Voortgang** en **Slices**; zoek slices op ID in plaats van op een vast rijnummer.
 
+## Actuele stand op 22 december 2026
+
+Milestone 65, auteurs vergelijken zoals boeken, is getest en geaccepteerd. [PR #68](https://github.com/hnsoftwaredevelopment/saga/pull/68) is gemerged. De bestaande rij P16 ([KAN-274](https://hnsoftwaredevelopment.atlassian.net/browse/KAN-274)) staat als M65 op Done / Afgerond. De 103 slices tellen **67 Done en 36 Todo** (65% en 35%). Binnen Auteursbeheer zijn 5 van 10 slices afgerond.
+
+## Werkwijze en historie
+
 - **Status** blijft Done of Todo. Een gebouwde slice wacht op gebruikersacceptatie en blijft tot die acceptatie Todo.
 - **Fase** geeft bijvoorbeeld In uitvoering, Te testen of Afgerond aan. Een geaccepteerde slice kan Done zijn terwijl de PR nog open is; registreer de merge vervolgens afzonderlijk.
 - Verwachte toekomstige slices zijn schattingen van de bekende scope. Voeg nieuwe wensen toe met een passende basis/bron en markeer die niet als goedgekeurd zonder besluit van de gebruiker.

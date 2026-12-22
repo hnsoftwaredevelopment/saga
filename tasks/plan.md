@@ -1,6 +1,6 @@
 # Milestone 65 — auteurs vergelijken zoals boeken
 
-[Saga P16 / KAN-274](https://hnsoftwaredevelopment.atlassian.net/browse/KAN-274) is goedgekeurd voor uitvoering vanaf main na PR #66.
+[Saga P16 / KAN-274](https://hnsoftwaredevelopment.atlassian.net/browse/KAN-274) is op 22 december 2026 getest en geaccepteerd. [PR #68](https://github.com/hnsoftwaredevelopment/saga/pull/68) is gemerged in [e002086](https://github.com/hnsoftwaredevelopment/saga/commit/e00208656d21b248aeca245951113af497b91140).
 
 1. Toon het resultaat links en alle geselecteerde auteurs rechts in dezelfde veldvolgorde als de resultaatkeuzes.
 2. Gebruik de overnamepijl en het samenvoegicoon uit de boekvergelijking. Behoud de afzonderlijke keuzes, fotocontroles en veilige opslag.

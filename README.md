@@ -6,6 +6,8 @@ Native Windows desktop ebook library manager built with .NET 10, WPF, SQLite, Co
 
 Milestone 65 ([KAN-274](https://hnsoftwaredevelopment.atlassian.net/browse/KAN-274), P16) aligns the author comparison with the book merge preview. Use the left arrow beside a source field to update the result on the left. Each choice is independent. Only confirmation writes the merge. See the [acceptance checklist](docs/manual-tests/milestone-65-checklist.md).
 
+The user tested and accepted Debug **2026.12.22.6** on 22 December 2026. [PR #68](https://github.com/hnsoftwaredevelopment/saga/pull/68) was merged that day. All 1,264 automated tests and 35 WPF checks passed. The roadmap now has 67 completed and 36 remaining slices.
+
 ### Previous milestones
 
 Milestone 64 was tested and accepted by the user on 28 November 2026. See [PR #66](https://github.com/hnsoftwaredevelopment/saga/pull/66). The review follow-up keeps the latest search text after excluding or restoring an author pair; all 35 WPF checks pass.
