@@ -2,11 +2,36 @@ using EbookManager.Domain.Authors;
 using EbookManager.Infrastructure.Persistence.Repositories;
 using FluentAssertions;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.EntityFrameworkCore.Infrastructure;
+using Microsoft.EntityFrameworkCore.Migrations;
 
 namespace EbookManager.Tests.Infrastructure;
 
 public sealed partial class LibraryDbContextTests
 {
+    [Fact]
+    public async Task Alias_migration_preserves_existing_exclusions_and_requires_explicit_restore()
+    {
+        using var library = new TemporaryLibrary();
+        var factory = new EbookManager.Infrastructure.Persistence.LibraryDbContextFactory();
+        var pair = AuthorExclusionPair.Create(Guid.NewGuid(), Guid.NewGuid());
+        await using var db = factory.Create(library.DirectoryPath);
+        await db.GetService<IMigrator>().MigrateAsync("20261128165043_AddAuthorExclusions");
+        await db.Database.ExecuteSqlRawAsync(
+            "INSERT INTO Authors (Id, Name, NormalizedName) VALUES ({0}, 'Main', 'main'), ({1}, 'Pen', 'pen')",
+            pair.FirstId, pair.SecondId);
+        await db.Database.ExecuteSqlRawAsync(
+            "INSERT INTO AuthorExclusions (FirstAuthorId, SecondAuthorId) VALUES ({0}, {1})", pair.FirstId, pair.SecondId);
+        await db.Database.MigrateAsync();
+        db.Database.HasPendingModelChanges().Should().BeFalse();
+        var repo = new EfAuthorProfileRepository(factory, library.DirectoryPath);
+        var change = new AuthorAliasChange(pair.FirstId, "Main", pair.SecondId, "Pen", AuthorAliasKind.Pseudonym);
+        (await repo.ChangeAliasAsync(change, default)).Should().Be(AliasResult.Excluded);
+        (await db.AuthorAliases.CountAsync()).Should().Be(0);
+        await repo.RestoreAsync(pair, default);
+        (await repo.ChangeAliasAsync(change, default)).Should().Be(AliasResult.Saved);
+    }
+
     [Fact]
     public async Task Aliases_persist_in_one_library_without_moving_books_and_follow_explicit_renames()
     {
@@ -34,6 +59,12 @@ public sealed partial class LibraryDbContextTests
         var match = (await repo.SearchAsync("another", 0, 10, default)).Authors.Single();
         match.Id.Should().Be(owner);
         match.MatchedAlias.Should().Be("Another Name");
+        (await repo.SearchAliasCandidatesAsync("another", 0, 10, default)).TotalCount.Should().Be(0);
+        var standalone = (await repo.GetAliasesAsync(owner, default)).Single(a => a.LinkedId == null);
+        var correction = loose with { Original = standalone, Name = "Corrected Name" };
+        await Assert.ThrowsAnyAsync<OperationCanceledException>(() => repo.ChangeAliasAsync(correction, new CancellationToken(true)));
+        (await repo.GetAliasesAsync(owner, default)).Should().Contain(standalone);
+        (await repo.ChangeAliasAsync(correction with { Name = "Other" }, default)).Should().Be(AliasResult.ExistingName);
         var page = await repo.SearchAsync("pen", 0, 1, default);
         page.TotalCount.Should().Be(2);
         page.Authors.Single().Id.Should().Be(pen);
@@ -103,6 +134,15 @@ public sealed partial class LibraryDbContextTests
         var imported = CreateBook("Imported", ["Free"]);
         await books.AddAsync(imported, CreateFile(imported.Id, Hash(2)), default);
         (await repo.SearchAsync("free", 0, 10, default)).TotalCount.Should().Be(2);
-        (await repo.GetAliasesAsync(owner, default)).Single(a => a.Name == "Free").LinkedId.Should().BeNull();
+        var free = (await repo.GetAliasesAsync(owner, default)).Single(a => a.Name == "Free");
+        free.LinkedId.Should().BeNull();
+        var edit = new AuthorAliasChange(owner, "Owner", null, "Free", AuthorAliasKind.Alias, free);
+        (await repo.ChangeAliasAsync(edit, default)).Should().Be(AliasResult.Saved);
+        var current = (await repo.GetAliasesAsync(owner, default)).Single(a => a.Name == "Free");
+        (await repo.ChangeAliasAsync(edit with { Original = current, Name = "Revised" }, default)).Should().Be(AliasResult.Saved);
+        var revised = (await repo.GetAliasesAsync(owner, default)).Single(a => a.Name == "Revised");
+        (await repo.ChangeAliasAsync(edit with { Original = revised, Name = revised.Name, Remove = true }, default))
+            .Should().Be(AliasResult.Saved);
+        (await repo.SearchAsync("free", 0, 10, default)).Authors.Single().Name.Should().Be("Free");
     }
 }

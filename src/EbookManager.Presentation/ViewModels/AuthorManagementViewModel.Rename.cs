@@ -59,6 +59,7 @@ public sealed partial class AuthorManagementViewModel
             }
             changedBookIds.UnionWith(result.Change.BookIds);
             original = result.Change.Profile;
+            Aliases = [];
             ApplyProfile(savedPhoto);
             // Titles and series did not change: keep the loaded pages in their existing title order.
             TotalBooks = result.Change.Books.Count;
@@ -70,6 +71,8 @@ public sealed partial class AuthorManagementViewModel
             IsError = result.Warnings.Count > 0;
             await SearchCoreAsync(result.Change.Profile!.Name);
             if (Authors.FirstOrDefault(author => author.Id == original?.Id) is { } renamedAuthor) SetMergeAuthors([renamedAuthor]);
+            try { Aliases = await ReadAliasesAsync(preview.Profile.Id); }
+            catch (Exception) { if (!disposed) SetStatus("AliasRefreshFailed", true); }
             return true;
         }
         catch (OperationCanceledException) { return false; }

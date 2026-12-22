@@ -80,7 +80,9 @@ public sealed partial class EfAuthorProfileRepository
         else
         {
             if (name.Length > 256 || name.Any(char.IsControl)) return AliasResult.Invalid;
-            if (await db.Authors.AnyAsync(x => x.NormalizedName == normalized, token)) return AliasResult.ExistingName;
+            // A later import can introduce a matching author. Allow type edits without linking it.
+            if (row.NormalizedName != normalized && await db.Authors.AnyAsync(x => x.NormalizedName == normalized, token))
+                return AliasResult.ExistingName;
             if (await db.AuthorAliases.AnyAsync(a => a.Id != row.Id && a.NormalizedName == normalized, token))
                 return AliasResult.AlreadyLinked;
             row.Name = name;

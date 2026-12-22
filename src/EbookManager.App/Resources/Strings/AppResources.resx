@@ -730,5 +730,32 @@ No conflicting data was overwritten. Resolve the reported file or OneDrive probl
   <data name="AuthorIgnoredRestored" xml:space="preserve"><value>This author pair can be suggested again.</value></data>
   <data name="AuthorIgnoredFailed" xml:space="preserve"><value>The choice could not be saved. Refresh and try again.</value></data>
   <data name="AuthorIgnoredCount" xml:space="preserve"><value>Ignored author pairs: {0}.</value></data>
+  <data name="AliasTitle" xml:space="preserve"><value>Aliases and pseudonyms</value></data>
+  <data name="AliasKindAlias" xml:space="preserve"><value>Alias</value></data>
+  <data name="AliasKindPseudonym" xml:space="preserve"><value>Pseudonym</value></data>
+  <data name="AliasKindSpelling" xml:space="preserve"><value>Alternate spelling</value></data>
+  <data name="AliasReverseAlias" xml:space="preserve"><value>Alias of</value></data>
+  <data name="AliasReversePseudonym" xml:space="preserve"><value>Pseudonym of</value></data>
+  <data name="AliasReverseSpelling" xml:space="preserve"><value>Alternative spelling of</value></data>
+  <data name="AliasType" xml:space="preserve"><value>Relationship</value></data>
+  <data name="AliasName" xml:space="preserve"><value>Name</value></data>
+  <data name="AliasExisting" xml:space="preserve"><value>Link existing author</value></data>
+  <data name="AliasNew" xml:space="preserve"><value>Register new name</value></data>
+  <data name="AliasHelp" xml:space="preserve"><value>Only the relationship is saved. Books keep their original author names.</value></data>
+  <data name="AliasAdd" xml:space="preserve"><value>Add alias or pseudonym</value></data>
+  <data name="AliasEdit" xml:space="preserve"><value>Edit</value></data>
+  <data name="AliasOpen" xml:space="preserve"><value>Open profile</value></data>
+  <data name="AliasRemove" xml:space="preserve"><value>Unlink</value></data>
+  <data name="AliasVia" xml:space="preserve"><value>Found via</value></data>
+  <data name="AliasConfirmRemove" xml:space="preserve"><value>Unlink “{0}” from “{1}”? Books and profiles will be preserved.</value></data>
+  <data name="AliasInvalid" xml:space="preserve"><value>Enter a valid, distinct author name.</value></data>
+  <data name="AliasExistingName" xml:space="preserve"><value>This name already exists. Choose the existing author instead.</value></data>
+  <data name="AliasAlreadyLinked" xml:space="preserve"><value>This name or profile is already linked. Check existing relationships and unlink first.</value></data>
+  <data name="AliasExcluded" xml:space="preserve"><value>These authors or their aliases were marked as different. Restore the pair in the ignored duplicates list first.</value></data>
+  <data name="AliasConflict" xml:space="preserve"><value>The author or relationship changed. Select the author again.</value></data>
+  <data name="AliasSaved" xml:space="preserve"><value>Relationships updated.</value></data>
+  <data name="AliasRefreshFailed" xml:space="preserve"><value>Saved. Reopen author management to refresh the list.</value></data>
+  <data name="AliasMergeBlocked" xml:space="preserve"><value>A profile that would be removed has aliases. Unlink them first or keep that profile.</value></data>
+  <data name="AliasDifferentBlocked" xml:space="preserve"><value>Check that both authors still exist and are not linked by an alias.</value></data>
 </root>
 

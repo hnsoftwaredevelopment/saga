@@ -730,5 +730,32 @@ Er zijn geen conflicterende gegevens overschreven. Los het gemelde bestands- of 
   <data name="AuthorIgnoredRestored" xml:space="preserve"><value>Dit auteurspaar kan weer worden voorgesteld.</value></data>
   <data name="AuthorIgnoredFailed" xml:space="preserve"><value>De keuze kon niet worden opgeslagen. Vernieuw en probeer het opnieuw.</value></data>
   <data name="AuthorIgnoredCount" xml:space="preserve"><value>Genegeerde auteursparen: {0}.</value></data>
+  <data name="AliasTitle" xml:space="preserve"><value>Aliassen en pseudoniemen</value></data>
+  <data name="AliasKindAlias" xml:space="preserve"><value>Alias</value></data>
+  <data name="AliasKindPseudonym" xml:space="preserve"><value>Pseudoniem</value></data>
+  <data name="AliasKindSpelling" xml:space="preserve"><value>Alternatieve schrijfwijze</value></data>
+  <data name="AliasReverseAlias" xml:space="preserve"><value>Alias van</value></data>
+  <data name="AliasReversePseudonym" xml:space="preserve"><value>Pseudoniem van</value></data>
+  <data name="AliasReverseSpelling" xml:space="preserve"><value>Alternatieve schrijfwijze van</value></data>
+  <data name="AliasType" xml:space="preserve"><value>Soort relatie</value></data>
+  <data name="AliasName" xml:space="preserve"><value>Naam</value></data>
+  <data name="AliasExisting" xml:space="preserve"><value>Bestaande auteur koppelen</value></data>
+  <data name="AliasNew" xml:space="preserve"><value>Nieuwe naam registreren</value></data>
+  <data name="AliasHelp" xml:space="preserve"><value>Je slaat alleen de relatie op. De auteursnamen bij boeken blijven behouden.</value></data>
+  <data name="AliasAdd" xml:space="preserve"><value>Alias of pseudoniem toevoegen</value></data>
+  <data name="AliasEdit" xml:space="preserve"><value>Wijzigen</value></data>
+  <data name="AliasOpen" xml:space="preserve"><value>Profiel openen</value></data>
+  <data name="AliasRemove" xml:space="preserve"><value>Ontkoppelen</value></data>
+  <data name="AliasVia" xml:space="preserve"><value>Gevonden via</value></data>
+  <data name="AliasConfirmRemove" xml:space="preserve"><value>‘{0}’ ontkoppelen van ‘{1}’? Boeken en profielen blijven behouden.</value></data>
+  <data name="AliasInvalid" xml:space="preserve"><value>Vul een geldige, andere auteursnaam in.</value></data>
+  <data name="AliasExistingName" xml:space="preserve"><value>Deze naam bestaat al. Kies de bestaande auteur.</value></data>
+  <data name="AliasAlreadyLinked" xml:space="preserve"><value>Deze naam of dit profiel is al gekoppeld. Controleer de bestaande relaties en ontkoppel eerst.</value></data>
+  <data name="AliasExcluded" xml:space="preserve"><value>Deze auteurs of hun aliassen zijn als verschillend gemarkeerd. Herstel het paar eerst via Duplicaten zoeken en Genegeerde auteursparen tonen.</value></data>
+  <data name="AliasConflict" xml:space="preserve"><value>De auteur of relatie is gewijzigd. Selecteer de auteur opnieuw.</value></data>
+  <data name="AliasSaved" xml:space="preserve"><value>Relaties bijgewerkt.</value></data>
+  <data name="AliasRefreshFailed" xml:space="preserve"><value>Opgeslagen. Open Auteurs beheren opnieuw om de lijst te vernieuwen.</value></data>
+  <data name="AliasMergeBlocked" xml:space="preserve"><value>Een profiel dat zou verdwijnen heeft aliasrelaties. Ontkoppel die eerst of behoud dat profiel.</value></data>
+  <data name="AliasDifferentBlocked" xml:space="preserve"><value>Controleer of beide auteurs nog bestaan en geen aliasrelatie delen.</value></data>
 </root>
 

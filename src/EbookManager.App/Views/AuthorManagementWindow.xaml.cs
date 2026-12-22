@@ -124,6 +124,65 @@ public partial class AuthorManagementWindow : Window
         finally { changingSelection = wasChanging; }
     }
 
+    private async Task<bool> PrepareAliasActionAsync()
+    {
+        if (!viewModel.CanEdit || !await ResolvePendingChangesAsync()) return false;
+        searchDelay?.Cancel();
+        if (viewModel.CurrentQuery != SearchBox.Text) await viewModel.SearchAsync(SearchBox.Text);
+        return viewModel.CanEdit && !viewModel.IsSearching;
+    }
+
+    private async void AddAliasClicked(object sender, RoutedEventArgs e)
+    {
+        if (viewModel.CanAddAlias && await PrepareAliasActionAsync()) EditAlias(null);
+    }
+
+    private async void EditAliasClicked(object sender, RoutedEventArgs e)
+    {
+        if (AliasList.SelectedItem is AliasRow row && await PrepareAliasActionAsync()) EditAlias(row);
+    }
+
+    private void EditAlias(AliasRow? row)
+    {
+        using var editor = viewModel.CreateAliasEditor(row?.Link);
+        var dialog = new AuthorAliasWindow(viewModel, editor) { Owner = this };
+        if (dialog.ShowDialog() == true)
+        {
+            RestoreAuthorSelection();
+            AliasList.SelectedItem = viewModel.Aliases.FirstOrDefault(a => row != null
+                ? a.Link.Id == row.Link.Id : a.Name == editor.Change.Name.Trim());
+            if (AliasList.SelectedItem != null) AliasList.ScrollIntoView(AliasList.SelectedItem);
+        }
+        if (row == null) AddAliasButton.Focus(); else AliasList.Focus();
+    }
+
+    private async void OpenAliasClicked(object sender, RoutedEventArgs e)
+    {
+        if (AliasList.SelectedItem is not AliasRow row || !await PrepareAliasActionAsync()) return;
+        var opened = await viewModel.OpenAliasAsync(row);
+        changingSearchText = true;
+        try { SearchBox.Text = viewModel.CurrentQuery; }
+        finally { changingSearchText = false; }
+        if (opened)
+        {
+            RestoreAuthorSelection();
+            ProfileScrollViewer.ScrollToTop();
+            AuthorsList.Focus();
+        }
+    }
+
+    private async void RemoveAliasClicked(object sender, RoutedEventArgs e)
+    {
+        if (AliasList.SelectedItem is not AliasRow row || !await PrepareAliasActionAsync()) return;
+        var link = row.Link;
+        var question = string.Format(System.Globalization.CultureInfo.CurrentCulture, Text("AliasConfirmRemove"), link.Name, link.OwnerName);
+        if (MessageBox.Show(this, question, Text("AliasRemove"), MessageBoxButton.YesNo, MessageBoxImage.Question,
+                MessageBoxResult.No) != MessageBoxResult.Yes) return;
+        await viewModel.ChangeAliasAsync(new(link.OwnerId, link.OwnerName, link.LinkedId, link.Name, link.Kind, link, Remove: true));
+        RestoreAuthorSelection();
+        AddAliasButton.Focus();
+    }
+
     private async void MergeClicked(object sender, RoutedEventArgs e)
     {
         searchDelay?.Cancel();
