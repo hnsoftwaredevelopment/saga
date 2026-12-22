@@ -1,4 +1,12 @@
-# Milestone 64 — verschillende auteurs onthouden
+# Milestone 65 — auteurs vergelijken zoals boeken
+
+[Saga P16 / KAN-274](https://hnsoftwaredevelopment.atlassian.net/browse/KAN-274) is goedgekeurd voor uitvoering vanaf main na PR #66.
+
+1. Toon het resultaat links en alle geselecteerde auteurs rechts in dezelfde veldvolgorde als de resultaatkeuzes.
+2. Gebruik de overnamepijl en het samenvoegicoon uit de boekvergelijking. Behoud de afzonderlijke keuzes, fotocontroles en veilige opslag.
+3. Controleer toetsenbordbediening, drie bronnen en beide thema’s. Laat de gebruiker de Debug-build accepteren vóór de merge.
+
+## Historie — Milestone 64 — verschillende auteurs onthouden
 
 Op 28 november 2026 goedgekeurd, getest en geaccepteerd. De gebruiker heeft toestemming gegeven om PR #66 te mergen. Jira [KAN-158](https://hnsoftwaredevelopment.atlassian.net/browse/KAN-158), basis gemergede PR #65 met afsluitnotitie 83dbef0.
 

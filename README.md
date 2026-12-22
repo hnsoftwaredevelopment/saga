@@ -2,7 +2,11 @@
 
 Native Windows desktop ebook library manager built with .NET 10, WPF, SQLite, CommunityToolkit.Mvvm, EF Core, and Syncfusion WPF DataGrid.
 
-## Current Status
+## Current Status — Author comparison
+
+Milestone 65 ([KAN-274](https://hnsoftwaredevelopment.atlassian.net/browse/KAN-274), P16) aligns the author comparison with the book merge preview. Use the left arrow beside a source field to update the result on the left. Each choice is independent. Only confirmation writes the merge. See the [acceptance checklist](docs/manual-tests/milestone-65-checklist.md).
+
+### Previous milestones
 
 Milestone 64 was tested and accepted by the user on 28 November 2026. See [PR #66](https://github.com/hnsoftwaredevelopment/saga/pull/66). The review follow-up keeps the latest search text after excluding or restoring an author pair; all 35 WPF checks pass.
 
@@ -48,7 +52,7 @@ Milestone 55 adds **Find duplicates** in **Manage series**. Conservative suggest
 
 ### Milestone 54 — accepted and merged in PR #56
 
-Milestone 54 adds **Find duplicates** in **Manage authors** and a visual author comparison. Suggestions show two original names, book counts and a reason; selecting a suggestion opens the existing safe merge route. Available photos, complete biographies and websites are shown beside the chosen result, with buttons to use a visible source value. Names stay visible while scrolling. Detection is conservative, uses a cached lightweight name index outside the UI thread, and never merges automatically. **1099 tests and 25 interactive WPF scenarios pass**. Clean Debug build **2026.10.30.45**, 30 October **22:53:25 Europe/Amsterdam**, has 0 warnings/errors and is the only Saga.exe under Builds. The user accepted Milestone 54, including the search reset, after the [manual checks](docs/manual-tests/milestone-54-checklist.md). PR #56 is merged. Comparison UI/icon harmonization is explicitly deferred.
+Milestone 54 adds **Find duplicates** in **Manage authors** and a visual author comparison. Suggestions show two original names, book counts and a reason; selecting a suggestion opens the existing safe merge route. Available photos, complete biographies and websites are shown beside the chosen result, with buttons to use a visible source value. Names stay visible while scrolling. Detection is conservative, uses a cached lightweight name index outside the UI thread, and never merges automatically. **1099 tests and 25 interactive WPF scenarios pass**. Clean Debug build **2026.10.30.45**, 30 October **22:53:25 Europe/Amsterdam**, has 0 warnings/errors and is the only Saga.exe under Builds. The user accepted Milestone 54, including the search reset, after the [manual checks](docs/manual-tests/milestone-54-checklist.md). PR #56 is merged. Milestone 65 addresses the deferred comparison layout and icons.
 
 Reviewcorrectie 31 oktober 2026: CodeRabbit-opmerking 4428707720 is eerst falend gereproduceerd in de echte WPF-proef. ComparisonCards gebruikt nu doorlopende Tab-navigatie; alle acht bronknoppen op twee auteurskaarten zijn bereikbaar en Tab gaat daarna naar de resultaatkeuzes. 1099 tests en 26 WPF-proeven slagen. Schone tussentijdse PR #56-build 2026.10.31.3 van 31 oktober 00:06:12 Europe/Amsterdam, 0 waarschuwingen/fouten. De correctie wordt ook in vervolg-PR #57 meegenomen; de uiteindelijke gecombineerde testbuild wordt daar geregistreerd.
 
@@ -227,7 +231,7 @@ Native write-back into ebook files remains a later opt-in feature per format, st
 
 ## Manual Verification
 
-Use the [current Milestone 64 checklist](docs/manual-tests/milestone-64-checklist.md) for different author pairs. Earlier checklists retain their historical test results:
+Use the [Milestone 64 checklist](docs/manual-tests/milestone-64-checklist.md) for different author pairs. Earlier checklists retain their historical test results:
 
 - [docs/manual-tests/milestone-1-checklist.md](docs/manual-tests/milestone-1-checklist.md)
 - [docs/manual-tests/milestone-2-checklist.md](docs/manual-tests/milestone-2-checklist.md)
