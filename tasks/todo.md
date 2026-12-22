@@ -1,4 +1,13 @@
-# Milestone 65 — auteurs vergelijken zoals boeken
+# Milestone 66 — aliassen en pseudoniemen
+
+[Saga P17 / KAN-276](https://hnsoftwaredevelopment.atlassian.net/browse/KAN-276) is klaar voor de handmatige test.
+
+- [x] Twee invoerroutes, drie relatietypen, navigatie en veilig ontkoppelen (KAN-459 en KAN-460).
+- [x] Eigen review, geautomatiseerde tests en WPF-smoketests (KAN-461).
+- [ ] Gebruiker voert de [handmatige checklist](../docs/manual-tests/milestone-66-checklist.md) uit.
+- [ ] Na expliciet akkoord mergen en de voortgang bijwerken. Tot die tijd blijft P17 op Todo / Te testen.
+
+## Historie — Milestone 65 — auteurs vergelijken zoals boeken
 
 [Saga P16 / KAN-274](https://hnsoftwaredevelopment.atlassian.net/browse/KAN-274) is afgerond op 22 december 2026.
 

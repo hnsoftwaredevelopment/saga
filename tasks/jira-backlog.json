@@ -392,9 +392,9 @@
       "Topic": "Auteursbeheer",
       "Slice": "Aliases en pseudoniemen aan een auteursprofiel koppelen",
       "Status": "Todo",
-      "Stage": "Later",
-      "Basis": "Schatting",
-      "Priority": "Later",
+      "Stage": "Te testen",
+      "Basis": "Afgesproken",
+      "Priority": "Volgende",
       "Dependency": null,
       "Source": "https://github.com/hnsoftwaredevelopment/saga/blob/main/docs/feature-requests/author-profiles.md",
       "key": "KAN-276",
@@ -402,12 +402,14 @@
         "saga",
         "saga-auteurs",
         "saga-backlog",
-        "saga-p17",
-        "later"
+        "saga-p17"
       ],
       "dependsOn": [],
       "summary": "Saga P17 — Aliases en pseudoniemen aan een auteursprofiel koppelen",
-      "description": "Als gebruiker wil ik aliases en pseudoniemen expliciet aan een auteursprofiel koppelen zodat verschillende namen dezelfde persoon kunnen aanduiden.\n\nRoadmap: P17 — Auteursbeheer.\nStatus: Nog doen; Later; basis: Schatting. Dit is een voorlopige backlogwens. Registratie geeft geen startbesluit; de precieze slice wordt vóór uitvoering afgestemd.\n\nScope en bestaande afspraken\nBestaande boeknamen behouden; geen automatische gelijkstelling van personen.\n\nVoorlopige acceptatiecriteria\n- De gebruiker kan een alias of pseudoniem bewust koppelen en de koppeling beheren.\n- Koppelen verandert bestaande boeknamen niet automatisch en stelt personen niet automatisch gelijk; conflicten krijgen uitleg.\n\nAfhankelijkheden: Geen expliciete afhankelijkheid in het huidige overzicht.\n\nBron: https://github.com/hnsoftwaredevelopment/saga/blob/main/docs/feature-requests/author-profiles.md\nVoortgang: artifacts/outputs/saga-roadmap-20261103/Saga-voortgang.xlsx (rij-ID P17).",
+      "milestone": "M66",
+      "subtasks": ["KAN-459", "KAN-460", "KAN-461"],
+      "description": "Saga P17 / M66 staat klaar voor handmatige acceptatie. Per hoofdprofiel kan de gebruiker bestaande auteurs koppelen en losse namen registreren als alias, pseudoniem of alternatieve schrijfwijze. Beide richtingen zijn zichtbaar. De gebruiker kan zoeken, navigeren, het type wijzigen en ontkoppelen.\n\nBewaar originele profielen, boeken en metadata. Voorkom zelfkoppelingen, ketens, dubbele en strijdige relaties. Eerdere uitsluitingen vereisen een bewuste oplossing. Bescherm relaties bij hernoemen, samenvoegen, import en opruimen. Opslag is bibliotheekgebonden. Controleer annuleren, herstart, zes talen, beide thema’s en toetsenbord. Gezamenlijke boekenlijsten volgen in KAN-278.\n\n[Profielen](https://github.com/hnsoftwaredevelopment/saga/blob/main/docs/feature-requests/author-profiles.md) · Excel P17.",
+      "originalDescription": "Als gebruiker wil ik aliases en pseudoniemen expliciet aan een auteursprofiel koppelen zodat verschillende namen dezelfde persoon kunnen aanduiden.\n\nRoadmap: P17 — Auteursbeheer.\nStatus: Nog doen; Later; basis: Schatting. Dit is een voorlopige backlogwens. Registratie geeft geen startbesluit; de precieze slice wordt vóór uitvoering afgestemd.\n\nScope en bestaande afspraken\nBestaande boeknamen behouden; geen automatische gelijkstelling van personen.\n\nVoorlopige acceptatiecriteria\n- De gebruiker kan een alias of pseudoniem bewust koppelen en de koppeling beheren.\n- Koppelen verandert bestaande boeknamen niet automatisch en stelt personen niet automatisch gelijk; conflicten krijgen uitleg.\n\nAfhankelijkheden: Geen expliciete afhankelijkheid in het huidige overzicht.\n\nBron: https://github.com/hnsoftwaredevelopment/saga/blob/main/docs/feature-requests/author-profiles.md\nVoortgang: artifacts/outputs/saga-roadmap-20261103/Saga-voortgang.xlsx (rij-ID P17).",
       "sourceDescription": "Bestaande boeknamen behouden; geen automatische gelijkstelling van personen."
     },
     {
