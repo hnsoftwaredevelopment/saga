@@ -1024,7 +1024,8 @@ public sealed class EfBookRepository(
         CancellationToken cancellationToken)
     {
         var authors = await context.Authors
-            .Where(x => !x.BookAuthors.Any() && x.Biography == null && x.WebsiteUrl == null && x.PhotoRelativePath == null)
+            .Where(x => !x.BookAuthors.Any() && x.Biography == null && x.WebsiteUrl == null && x.PhotoRelativePath == null &&
+                !context.AuthorAliases.Any(a => a.OwnerId == x.Id || a.LinkedId == x.Id))
             .ToListAsync(cancellationToken);
         var tags = await context.Tags
             .Where(x => !x.BookTags.Any())
@@ -1044,7 +1045,8 @@ public sealed class EfBookRepository(
             var ids = batch;
             var authors = await context.Authors
                 .Where(x => ids.Contains(x.Id) && !x.BookAuthors.Any() &&
-                    x.Biography == null && x.WebsiteUrl == null && x.PhotoRelativePath == null)
+                    x.Biography == null && x.WebsiteUrl == null && x.PhotoRelativePath == null &&
+                    !context.AuthorAliases.Any(a => a.OwnerId == x.Id || a.LinkedId == x.Id))
                 .ToListAsync(cancellationToken);
             context.Authors.RemoveRange(authors);
         }

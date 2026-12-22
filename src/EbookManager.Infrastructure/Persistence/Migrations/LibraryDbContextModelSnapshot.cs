@@ -17,6 +17,43 @@ namespace EbookManager.Infrastructure.Persistence.Migrations
 #pragma warning disable 612, 618
             modelBuilder.HasAnnotation("ProductVersion", "10.0.8");
 
+            modelBuilder.Entity("EbookManager.Infrastructure.Persistence.Entities.AuthorAliasEntity", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("TEXT");
+
+                    b.Property<int>("Kind")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<Guid?>("LinkedId")
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("Name")
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("NormalizedName")
+                        .HasColumnType("TEXT");
+
+                    b.Property<Guid>("OwnerId")
+                        .HasColumnType("TEXT");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("LinkedId")
+                        .IsUnique();
+
+                    b.HasIndex("NormalizedName")
+                        .IsUnique();
+
+                    b.HasIndex("OwnerId");
+
+                    b.ToTable("AuthorAliases", null, t =>
+                        {
+                            t.HasCheckConstraint("CK_AuthorAliases_Source", "(LinkedId IS NOT NULL AND LinkedId <> OwnerId AND Name IS NULL AND NormalizedName IS NULL) OR (LinkedId IS NULL AND Name IS NOT NULL AND NormalizedName IS NOT NULL AND length(trim(Name)) > 0)");
+                        });
+                });
+
             modelBuilder.Entity("EbookManager.Infrastructure.Persistence.Entities.AuthorEntity", b =>
                 {
                     b.Property<Guid>("Id")
@@ -454,6 +491,24 @@ namespace EbookManager.Infrastructure.Persistence.Migrations
                         .IsUnique();
 
                     b.ToTable("Tags", (string)null);
+                });
+
+            modelBuilder.Entity("EbookManager.Infrastructure.Persistence.Entities.AuthorAliasEntity", b =>
+                {
+                    b.HasOne("EbookManager.Infrastructure.Persistence.Entities.AuthorEntity", "Linked")
+                        .WithMany()
+                        .HasForeignKey("LinkedId")
+                        .OnDelete(DeleteBehavior.Restrict);
+
+                    b.HasOne("EbookManager.Infrastructure.Persistence.Entities.AuthorEntity", "Owner")
+                        .WithMany()
+                        .HasForeignKey("OwnerId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("Linked");
+
+                    b.Navigation("Owner");
                 });
 
             modelBuilder.Entity("EbookManager.Infrastructure.Persistence.Entities.AuthorExclusionEntity", b =>

@@ -1010,5 +1010,32 @@ Aucune donnée en conflit n’a été remplacée. Corrigez le problème de fichi
   <data name="AuthorIgnoredRestored" xml:space="preserve"><value>Cette paire d’auteurs pourra à nouveau être proposée.</value></data>
   <data name="AuthorIgnoredFailed" xml:space="preserve"><value>Impossible d’enregistrer ce choix. Actualisez la liste et réessayez.</value></data>
   <data name="AuthorIgnoredCount" xml:space="preserve"><value>Paires d’auteurs ignorées : {0}.</value></data>
+  <data name="AliasTitle" xml:space="preserve"><value>Alias et pseudonymes</value></data>
+  <data name="AliasKindAlias" xml:space="preserve"><value>Alias</value></data>
+  <data name="AliasKindPseudonym" xml:space="preserve"><value>Pseudonyme</value></data>
+  <data name="AliasKindSpelling" xml:space="preserve"><value>Variante orthographique</value></data>
+  <data name="AliasReverseAlias" xml:space="preserve"><value>Alias de</value></data>
+  <data name="AliasReversePseudonym" xml:space="preserve"><value>Pseudonyme de</value></data>
+  <data name="AliasReverseSpelling" xml:space="preserve"><value>Autre orthographe de</value></data>
+  <data name="AliasType" xml:space="preserve"><value>Type de lien</value></data>
+  <data name="AliasName" xml:space="preserve"><value>Nom</value></data>
+  <data name="AliasExisting" xml:space="preserve"><value>Lier un auteur existant</value></data>
+  <data name="AliasNew" xml:space="preserve"><value>Enregistrer un nouveau nom</value></data>
+  <data name="AliasHelp" xml:space="preserve"><value>Seul le lien est enregistré. Les livres conservent leurs noms d’auteur.</value></data>
+  <data name="AliasAdd" xml:space="preserve"><value>Ajouter un alias ou un pseudonyme</value></data>
+  <data name="AliasEdit" xml:space="preserve"><value>Modifier</value></data>
+  <data name="AliasOpen" xml:space="preserve"><value>Ouvrir le profil</value></data>
+  <data name="AliasRemove" xml:space="preserve"><value>Dissocier</value></data>
+  <data name="AliasVia" xml:space="preserve"><value>Trouvé via</value></data>
+  <data name="AliasConfirmRemove" xml:space="preserve"><value>Dissocier « {0} » de « {1} » ? Les livres et les profils seront conservés.</value></data>
+  <data name="AliasInvalid" xml:space="preserve"><value>Saisissez un autre nom d’auteur valide.</value></data>
+  <data name="AliasExistingName" xml:space="preserve"><value>Ce nom existe déjà. Sélectionnez l’auteur existant.</value></data>
+  <data name="AliasAlreadyLinked" xml:space="preserve"><value>Ce nom ou profil est déjà lié. Vérifiez les liens et dissociez-le d’abord.</value></data>
+  <data name="AliasExcluded" xml:space="preserve"><value>Ces auteurs ou leurs alias ont été marqués comme différents. Rétablissez d’abord la paire dans les doublons ignorés.</value></data>
+  <data name="AliasConflict" xml:space="preserve"><value>L’auteur ou le lien a changé. Sélectionnez à nouveau l’auteur.</value></data>
+  <data name="AliasSaved" xml:space="preserve"><value>Liens mis à jour.</value></data>
+  <data name="AliasRefreshFailed" xml:space="preserve"><value>Enregistré. Rouvrez la gestion des auteurs pour actualiser la liste.</value></data>
+  <data name="AliasMergeBlocked" xml:space="preserve"><value>Un profil à supprimer possède des alias. Dissociez-les ou conservez ce profil.</value></data>
+  <data name="AliasDifferentBlocked" xml:space="preserve"><value>Vérifiez que les auteurs existent et ne sont pas liés par un alias.</value></data>
 </root>
 

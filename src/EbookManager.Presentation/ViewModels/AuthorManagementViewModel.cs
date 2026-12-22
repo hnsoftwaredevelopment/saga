@@ -104,6 +104,7 @@ public sealed partial class AuthorManagementViewModel(
         var version = ++selectionVersion;
         IsBusy = true;
         original = null;
+        Aliases = [];
         Books = [];
         TotalBooks = 0;
         ApplyProfile(null);
@@ -112,6 +113,7 @@ public sealed partial class AuthorManagementViewModel(
         try
         {
             var profile = await Task.Run(() => repository.GetAsync(author.Id, lifetime.Token), lifetime.Token);
+            var links = await ReadAliasesAsync(author.Id);
             var authorBooks = await Task.Run(() => repository.ListBooksAsync(author.Id, 0, 200, lifetime.Token), lifetime.Token);
             byte[]? photo = null;
             var photoFailed = false;
@@ -123,6 +125,7 @@ public sealed partial class AuthorManagementViewModel(
             }
             if (disposed || version != selectionVersion) return;
             original = profile;
+            Aliases = links;
             Books = authorBooks;
             TotalBooks = author.BookCount;
             ApplyProfile(photo);
@@ -184,6 +187,7 @@ public sealed partial class AuthorManagementViewModel(
         PhotoBytes = savedPhoto;
         OnPropertyChanged(nameof(HasProfile));
         OnPropertyChanged(nameof(SelectedAuthorId));
+        OnPropertyChanged(nameof(CanAddAlias));
         OnPropertyChanged(nameof(CanEdit));
         OnPropertyChanged(nameof(HasMoreBooks));
         DraftChanged();

@@ -2,7 +2,7 @@
 
 Stand 22 december 2026. De 37 oorspronkelijke Todo-slices uit het bestaande Excel-overzicht zijn één-op-één geregistreerd onder [Saga (KAN-157)](https://hnsoftwaredevelopment.atlassian.net/browse/KAN-157). De registratie zelf wordt gevolgd in [KAN-261](https://hnsoftwaredevelopment.atlassian.net/browse/KAN-261).
 
-De 36 resterende stories staan op **Nog doen**, met team **DevTeam**, label `saga`, `saga-backlog`, een onderwerp-label en hun stabiele roadmap-ID. `later` en `op-verzoek` behouden het onderscheid uit de roadmap. De criteria zijn voorlopig: vóór de bouw stemmen we de concrete slice af. Subtaken volgen wanneer die afbakening helder is. Er zijn geen deadlines of nieuwe uitvoeringsbesluiten toegevoegd.
+Van de 36 resterende stories staat P17 op **Ready to test** met subtaken KAN-459, KAN-460 en KAN-461. De overige 35 staan op **Nog doen**, met team **DevTeam**, label `saga`, `saga-backlog`, een onderwerp-label en hun stabiele roadmap-ID. `later` en `op-verzoek` behouden het onderscheid uit de roadmap. De criteria zijn voorlopig: vóór de bouw stemmen we de concrete slice af. Subtaken volgen wanneer die afbakening helder is. Er zijn geen deadlines of nieuwe uitvoeringsbesluiten toegevoegd.
 
 Het bestaande Excel-overzicht blijft staan in `artifacts/outputs/saga-roadmap-20261103/Saga-voortgang.xlsx`. De bronkolom van alle Todo-rijen verwijst nu naar de bijbehorende Jira-story. [De lokale registratie](../tasks/jira-backlog.json) bewaart daarnaast de oorspronkelijke bron, scope, criteria, afhankelijkheden en Jira-sleutel. Bij vervolgwerk eerst op die sleutel of het `saga-pXX`-label controleren; niet opnieuw aanmaken.
 
@@ -25,7 +25,7 @@ Het bestaande Excel-overzicht blijft staan in `artifacts/outputs/saga-roadmap-20
 | P13 | Omslagen en metadata zoeken | [KAN-279 — Metadata voor één boek zoeken](https://hnsoftwaredevelopment.atlassian.net/browse/KAN-279) | Later |
 | P14 | Omslagen en metadata zoeken | [KAN-275 — Gevonden metadata vergelijken en overnemen](https://hnsoftwaredevelopment.atlassian.net/browse/KAN-275) | Later |
 | P15 | Omslagen en metadata zoeken | [KAN-277 — CBR-omslag uit eerste archiefafbeelding kiezen](https://hnsoftwaredevelopment.atlassian.net/browse/KAN-277) | Later |
-| P17 | Auteursbeheer | [KAN-276 — Aliases en pseudoniemen aan een auteursprofiel koppelen](https://hnsoftwaredevelopment.atlassian.net/browse/KAN-276) | Later |
+| P17 | Auteursbeheer | [KAN-276 — Aliases en pseudoniemen aan een auteursprofiel koppelen](https://hnsoftwaredevelopment.atlassian.net/browse/KAN-276) | [M66 Te testen](manual-tests/milestone-66-checklist.md) |
 | P18 | Auteursbeheer | [KAN-278 — Boeken onder gekoppelde auteursnamen gezamenlijk tonen](https://hnsoftwaredevelopment.atlassian.net/browse/KAN-278) | Later |
 | P19 | Auteursbeheer | [KAN-280 — Geboorte- en overlijdensdatum bij auteurs](https://hnsoftwaredevelopment.atlassian.net/browse/KAN-280) | Later |
 | P21 | Auteursbeheer | [KAN-281 — Meer afwijkende auteursnaamvarianten herkennen](https://hnsoftwaredevelopment.atlassian.net/browse/KAN-281) | Later |

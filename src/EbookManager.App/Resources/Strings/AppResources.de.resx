@@ -1010,5 +1010,32 @@ Es wurden keine in Konflikt stehenden Daten überschrieben. Beheben Sie das geme
   <data name="AuthorIgnoredRestored" xml:space="preserve"><value>Dieses Autorenpaar kann wieder vorgeschlagen werden.</value></data>
   <data name="AuthorIgnoredFailed" xml:space="preserve"><value>Die Auswahl konnte nicht gespeichert werden. Aktualisieren Sie die Liste und versuchen Sie es erneut.</value></data>
   <data name="AuthorIgnoredCount" xml:space="preserve"><value>Ignorierte Autorenpaare: {0}.</value></data>
+  <data name="AliasTitle" xml:space="preserve"><value>Aliasse und Pseudonyme</value></data>
+  <data name="AliasKindAlias" xml:space="preserve"><value>Alias</value></data>
+  <data name="AliasKindPseudonym" xml:space="preserve"><value>Pseudonym</value></data>
+  <data name="AliasKindSpelling" xml:space="preserve"><value>Andere Schreibweise</value></data>
+  <data name="AliasReverseAlias" xml:space="preserve"><value>Alias von</value></data>
+  <data name="AliasReversePseudonym" xml:space="preserve"><value>Pseudonym von</value></data>
+  <data name="AliasReverseSpelling" xml:space="preserve"><value>Alternative Schreibweise von</value></data>
+  <data name="AliasType" xml:space="preserve"><value>Beziehung</value></data>
+  <data name="AliasName" xml:space="preserve"><value>Name</value></data>
+  <data name="AliasExisting" xml:space="preserve"><value>Vorhandenen Autor verknüpfen</value></data>
+  <data name="AliasNew" xml:space="preserve"><value>Neuen Namen erfassen</value></data>
+  <data name="AliasHelp" xml:space="preserve"><value>Nur die Beziehung wird gespeichert. Die Autorennamen der Bücher bleiben erhalten.</value></data>
+  <data name="AliasAdd" xml:space="preserve"><value>Alias oder Pseudonym hinzufügen</value></data>
+  <data name="AliasEdit" xml:space="preserve"><value>Bearbeiten</value></data>
+  <data name="AliasOpen" xml:space="preserve"><value>Profil öffnen</value></data>
+  <data name="AliasRemove" xml:space="preserve"><value>Verknüpfung lösen</value></data>
+  <data name="AliasVia" xml:space="preserve"><value>Gefunden über</value></data>
+  <data name="AliasConfirmRemove" xml:space="preserve"><value>„{0}“ von „{1}“ trennen? Bücher und Profile bleiben erhalten.</value></data>
+  <data name="AliasInvalid" xml:space="preserve"><value>Geben Sie einen gültigen, anderen Autorennamen ein.</value></data>
+  <data name="AliasExistingName" xml:space="preserve"><value>Dieser Name ist bereits vorhanden. Wählen Sie den vorhandenen Autor.</value></data>
+  <data name="AliasAlreadyLinked" xml:space="preserve"><value>Name oder Profil bereits verknüpft. Prüfen und lösen Sie zuerst die bestehende Verknüpfung.</value></data>
+  <data name="AliasExcluded" xml:space="preserve"><value>Diese Autoren oder ihre Aliasse wurden als verschieden markiert. Stellen Sie das Paar zuerst in der Liste ignorierter Duplikate wieder her.</value></data>
+  <data name="AliasConflict" xml:space="preserve"><value>Autor oder Beziehung geändert. Wählen Sie den Autor erneut.</value></data>
+  <data name="AliasSaved" xml:space="preserve"><value>Beziehungen aktualisiert.</value></data>
+  <data name="AliasRefreshFailed" xml:space="preserve"><value>Gespeichert. Öffnen Sie die Autorenverwaltung erneut.</value></data>
+  <data name="AliasMergeBlocked" xml:space="preserve"><value>Ein zu löschendes Profil hat Aliasverknüpfungen. Lösen Sie diese zuerst oder behalten Sie das Profil.</value></data>
+  <data name="AliasDifferentBlocked" xml:space="preserve"><value>Prüfen Sie, ob beide Autoren existieren und nicht über Aliasse verknüpft sind.</value></data>
 </root>
 

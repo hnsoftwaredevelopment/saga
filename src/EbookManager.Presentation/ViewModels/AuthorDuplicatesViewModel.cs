@@ -150,7 +150,10 @@ public sealed partial class AuthorDuplicatesViewModel(IAuthorDuplicateIndex inde
         {
             if (restoring) await Task.Run(() => exclusions.RestoreAsync(pair, lifetime.Token), lifetime.Token);
             else if (!await Task.Run(() => exclusions.ExcludeAsync(pair, lifetime.Token), lifetime.Token))
-                throw new InvalidOperationException("Author pair is no longer available.");
+            {
+                if (!disposed) { LastActionMessage = localize("AliasDifferentBlocked"); LastActionIsError = true; }
+                return;
+            }
             committed = true;
             if (disposed) return;
             LastActionMessage = localize(restoring ? "AuthorIgnoredRestored" : "AuthorDifferentSaved");

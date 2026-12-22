@@ -34,7 +34,8 @@ public sealed partial class EfAuthorProfileRepository
             .Select(x => x.BookId).ToListAsync(cancellationToken);
         if (!ids.SequenceEqual(preview.BookIds.Order())) return Rejected(AuthorRenameStatus.Conflict);
         if (author.Name == newName) return Rejected(AuthorRenameStatus.Unchanged);
-        if (await context.Authors.AnyAsync(x => x.Id != author.Id && x.NormalizedName == normalized, cancellationToken))
+        if (await context.Authors.AnyAsync(x => x.Id != author.Id && x.NormalizedName == normalized, cancellationToken) ||
+            await context.AuthorAliases.AnyAsync(a => a.NormalizedName == normalized, cancellationToken))
             return Rejected(AuthorRenameStatus.NameExists);
 
         // Project only identifiers, titles and ordered author names; never load cover blobs for a rename.

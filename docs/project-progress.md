@@ -6,6 +6,8 @@ Werk het bestaande bestand gericht bij aan het begin en einde van een slice en b
 
 ## Actuele stand op 22 december 2026
 
+Milestone 66 ([KAN-276](https://hnsoftwaredevelopment.atlassian.net/browse/KAN-276)) staat op **Todo / Te testen** in de bestaande rij P17. De [handmatige test](manual-tests/milestone-66-checklist.md) en toestemming voor de merge staan open.
+
 Milestone 65, auteurs vergelijken zoals boeken, is getest en geaccepteerd. [PR #68](https://github.com/hnsoftwaredevelopment/saga/pull/68) is gemerged. De bestaande rij P16 ([KAN-274](https://hnsoftwaredevelopment.atlassian.net/browse/KAN-274)) staat als M65 op Done / Afgerond. De 103 slices tellen **67 Done en 36 Todo** (65% en 35%). Binnen Auteursbeheer zijn 5 van 10 slices afgerond.
 
 ## Werkwijze en historie

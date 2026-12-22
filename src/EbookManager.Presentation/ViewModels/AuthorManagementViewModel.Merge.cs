@@ -84,11 +84,17 @@ public sealed partial class AuthorManagementViewModel
             RenameWarnings = completion.Warnings;
             if (!committed)
             {
-                SetStatus(change.Status == AuthorMergeStatus.DuplicateBook ? "AuthorRenameDuplicateBook" : "AuthorMergeConflict", true);
+                SetStatus(change.Status switch
+                {
+                    AuthorMergeStatus.DuplicateBook => "AuthorRenameDuplicateBook",
+                    AuthorMergeStatus.AliasConflict => "AliasMergeBlocked",
+                    _ => "AuthorMergeConflict"
+                }, true);
                 if (completion.CleanupWarning) StatusMessage += "\n" + localize("AuthorMergeCleanupWarning");
                 return false;
             }
             original = change.Profile;
+            Aliases = [];
             SetMergeAuthors([]);
             Books = [];
             TotalBooks = 0;
@@ -101,6 +107,7 @@ public sealed partial class AuthorManagementViewModel
             TotalBooks = summary.BookCount;
             var photo = original!.PhotoRelativePath is null ? null : await photos.ReadAsync(original.Id, original.PhotoRelativePath, lifetime.Token);
             if (disposed) return true;
+            Aliases = await ReadAliasesAsync(selection.TargetId);
             ApplyProfile(photo);
             SetMergeAuthors([summary]);
             StatusMessage = string.Format(CultureInfo.CurrentCulture, localize(completion.Warnings.Count == 0
