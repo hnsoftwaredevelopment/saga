@@ -6,24 +6,40 @@ using Microsoft.EntityFrameworkCore;
 
 namespace EbookManager.Infrastructure.Persistence.Repositories;
 
-public sealed partial class EfAuthorProfileRepository(LibraryDbContextFactory factory, string libraryPath) : IAuthorProfileRepository, IAuthorRenameRepository, IAuthorMergeRepository, IAuthorExclusionRepository
+public sealed partial class EfAuthorProfileRepository(LibraryDbContextFactory factory, string libraryPath) : IAuthorProfileRepository, IAuthorRenameRepository, IAuthorMergeRepository, IAuthorExclusionRepository, IAuthorAliasRepository
 {
-    public async Task<AuthorPage> SearchAsync(string query, int skip, int take, CancellationToken cancellationToken)
+    public Task<AuthorPage> SearchAsync(string query, int skip, int take, CancellationToken cancellationToken) =>
+        SearchAuthorsAsync(query, skip, take, true, cancellationToken);
+
+    public Task<AuthorPage> SearchAliasCandidatesAsync(string query, int skip, int take, CancellationToken cancellationToken) =>
+        SearchAuthorsAsync(query, skip, take, false, cancellationToken);
+
+    private async Task<AuthorPage> SearchAuthorsAsync(string query, int skip, int take, bool includeAliases, CancellationToken cancellationToken)
     {
         ValidatePage(skip, take);
         await using var context = factory.Create(libraryPath);
         var authors = context.Authors.AsNoTracking().Where(x =>
             x.NormalizedName != "unknown" && x.Name.Trim() != "" &&
-            (x.BookAuthors.Any() || x.Biography != null || x.WebsiteUrl != null || x.PhotoRelativePath != null));
+            (x.BookAuthors.Any() || x.Biography != null || x.WebsiteUrl != null || x.PhotoRelativePath != null ||
+             context.AuthorAliases.Any(a => a.OwnerId == x.Id || a.LinkedId == x.Id)));
         var normalized = query.Trim().ToLowerInvariant();
         if (normalized.Length > 0)
         {
-            authors = authors.Where(x => x.NormalizedName.Contains(normalized));
+            authors = authors.Where(x => x.NormalizedName.Contains(normalized) || includeAliases &&
+                context.AuthorAliases.Any(a => a.OwnerId == x.Id &&
+                    (a.Linked == null ? a.NormalizedName! : a.Linked.NormalizedName).Contains(normalized)));
         }
         var count = await authors.CountAsync(cancellationToken);
-        var page = await authors.OrderBy(x => x.NormalizedName).ThenBy(x => x.Id)
+        var page = await authors.OrderByDescending(x => x.NormalizedName == normalized)
+            .ThenBy(x => x.NormalizedName).ThenBy(x => x.Id)
             .Skip(skip).Take(take)
-            .Select(x => new AuthorSummary(x.Id, x.Name, x.BookAuthors.Count))
+            .Select(x => new AuthorSummary(x.Id, x.Name, x.BookAuthors.Count)
+            {
+                MatchedAlias = normalized == "" || x.NormalizedName.Contains(normalized) ? null :
+                    context.AuthorAliases.Where(a => a.OwnerId == x.Id &&
+                        (a.Linked == null ? a.NormalizedName! : a.Linked.NormalizedName).Contains(normalized))
+                        .OrderBy(a => a.Id).Select(a => a.Linked == null ? a.Name : a.Linked.Name).FirstOrDefault()
+            })
             .ToListAsync(cancellationToken);
         return new AuthorPage(page, count);
     }

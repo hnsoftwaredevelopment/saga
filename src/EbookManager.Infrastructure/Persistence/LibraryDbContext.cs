@@ -9,6 +9,7 @@ public sealed class LibraryDbContext(DbContextOptions<LibraryDbContext> options)
 {
     public DbSet<BookEntity> Books => Set<BookEntity>();
     public DbSet<AuthorEntity> Authors => Set<AuthorEntity>();
+    public DbSet<AuthorAliasEntity> AuthorAliases => Set<AuthorAliasEntity>();
     public DbSet<AuthorExclusionEntity> AuthorExclusions => Set<AuthorExclusionEntity>();
     public DbSet<BookAuthorEntity> BookAuthors => Set<BookAuthorEntity>();
     public DbSet<TagEntity> Tags => Set<TagEntity>();
@@ -51,6 +52,18 @@ public sealed class LibraryDbContext(DbContextOptions<LibraryDbContext> options)
             author.Property(x => x.Name).IsRequired();
             author.Property(x => x.NormalizedName).IsRequired();
             author.HasIndex(x => x.NormalizedName).IsUnique();
+        });
+
+        modelBuilder.Entity<AuthorAliasEntity>(alias =>
+        {
+            alias.ToTable("AuthorAliases", table => table.HasCheckConstraint("CK_AuthorAliases_Source",
+                "(LinkedId IS NOT NULL AND LinkedId <> OwnerId AND Name IS NULL AND NormalizedName IS NULL) OR " +
+                "(LinkedId IS NULL AND Name IS NOT NULL AND NormalizedName IS NOT NULL AND length(trim(Name)) > 0)"));
+            alias.HasKey(x => x.Id);
+            alias.HasIndex(x => x.LinkedId).IsUnique();
+            alias.HasIndex(x => x.NormalizedName).IsUnique();
+            alias.HasOne(x => x.Owner).WithMany().HasForeignKey(x => x.OwnerId).OnDelete(DeleteBehavior.Restrict);
+            alias.HasOne(x => x.Linked).WithMany().HasForeignKey(x => x.LinkedId).OnDelete(DeleteBehavior.Restrict);
         });
 
         modelBuilder.Entity<AuthorExclusionEntity>(exclusion =>
