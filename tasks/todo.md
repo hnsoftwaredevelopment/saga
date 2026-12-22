@@ -9,7 +9,7 @@
 
 ## Backlog in Jira
 
-Alle 37 openstaande functionele slices staan op Nog doen onder Saga. Zie [het Jira-overzicht](../docs/jira-backlog.md) en [de registratie](jira-backlog.json). De registratie zelf is KAN-261 en telt niet als nieuwe functionele slice. Subtaken worden bij de concrete afbakening toegevoegd.
+Van de 37 geregistreerde slices is P16 afgerond als M65. De overige 36 staan op Nog doen. Zie [het Jira-overzicht](../docs/jira-backlog.md) en [de registratie](jira-backlog.json). De registratie zelf is KAN-261 en telt niet als nieuwe functionele slice. Subtaken worden bij de concrete afbakening toegevoegd.
 
 ## Historie — Milestone 63 geaccepteerd en gemerged
 
