@@ -38,7 +38,7 @@
                            Cursor="None"
                            IsEnabled="False"/>
 
-                <TextBlock x:Name="SubtitleText"
+                <TextBlock x:Name="SubtitleText" Text="Test"
                            Grid.Column="1"
                            FontSize="36"
                            VerticalAlignment="Center"

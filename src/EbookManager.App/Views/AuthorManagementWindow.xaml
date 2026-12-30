@@ -56,7 +56,24 @@
           <ListBox x:Name="AuthorsList" ItemsSource="{Binding Authors}" SelectionMode="Extended" SelectionChanged="AuthorSelected" Background="Transparent" Foreground="{DynamicResource TextPrimaryBrush}" IsEnabled="{Binding CanChooseAuthors}"
                    ScrollViewer.CanContentScroll="True" VirtualizingPanel.IsVirtualizing="True" VirtualizingPanel.VirtualizationMode="Recycling"
                    AutomationProperties.Name="{loc:Loc AuthorCountLabel}">
-            <ListBox.ItemTemplate><DataTemplate><StackPanel Margin="4"><TextBlock Text="{Binding Name}" TextTrimming="CharacterEllipsis" ToolTip="{Binding Name}" /><TextBlock Text="{Binding BookCount}" Foreground="{DynamicResource TextSecondaryBrush}" FontSize="12" /></StackPanel></DataTemplate></ListBox.ItemTemplate>
+            <ListBox.ItemTemplate>
+            <DataTemplate>
+              <StackPanel Margin="4">
+                <TextBlock Text="{Binding Name}" TextTrimming="CharacterEllipsis" ToolTip="{Binding Name}" />
+                <TextBlock Foreground="{DynamicResource TextSecondaryBrush}" FontSize="12">
+                  <TextBlock.Style>
+                    <Style TargetType="TextBlock">
+                      <Style.Triggers>
+                        <DataTrigger Binding="{Binding MatchedAlias}" Value="{x:Null}"><Setter Property="Visibility" Value="Collapsed" /></DataTrigger>
+                      </Style.Triggers>
+                    </Style>
+                  </TextBlock.Style>
+                  <Run Text="{loc:Loc AliasVia}" /><Run Text=" " /><Run Text="{Binding MatchedAlias, Mode=OneWay}" />
+                </TextBlock>
+                <TextBlock Text="{Binding BookCount}" Foreground="{DynamicResource TextSecondaryBrush}" FontSize="12" />
+              </StackPanel>
+            </DataTemplate>
+          </ListBox.ItemTemplate>
           </ListBox>
         </Grid>
       </DockPanel>
@@ -89,6 +106,61 @@
         <StackPanel Grid.Row="3" Margin="0,0,0,12">
           <Label Content="{loc:Loc AuthorBiography}" Target="{Binding ElementName=BiographyBox}" Padding="0,0,0,4" />
           <TextBox x:Name="BiographyBox" Text="{Binding Biography, UpdateSourceTrigger=PropertyChanged}" MaxLength="10000" AcceptsReturn="True" TextWrapping="Wrap" Height="100" VerticalScrollBarVisibility="Auto" AutomationProperties.Name="{loc:Loc AuthorBiography}" />
+          <Border Background="{DynamicResource PanelBackgroundBrush}" CornerRadius="8" Padding="12" Margin="0,12,0,2"
+                  IsEnabled="{Binding CanChooseAuthors}">
+            <StackPanel>
+              <DockPanel>
+                <Button x:Name="AddAliasButton" DockPanel.Dock="Right" Content="{loc:Loc Add}" Click="AddAliasClicked"
+                        IsEnabled="{Binding CanAddAlias}" Padding="10,4" Margin="8,0,0,0" AutomationProperties.Name="{loc:Loc AliasAdd}" />
+                <TextBlock Text="{loc:Loc AliasTitle}" FontWeight="SemiBold" FontSize="15" VerticalAlignment="Center" TextWrapping="Wrap" />
+              </DockPanel>
+              <StackPanel>
+                <StackPanel.Style>
+                  <Style TargetType="StackPanel">
+                    <Style.Triggers>
+                      <DataTrigger Binding="{Binding Aliases.Count}" Value="0"><Setter Property="Visibility" Value="Collapsed" /></DataTrigger>
+                    </Style.Triggers>
+                  </Style>
+                </StackPanel.Style>
+                <ListBox x:Name="AliasList" ItemsSource="{Binding Aliases}" MaxHeight="128" Margin="0,8,0,4"
+                         Background="{DynamicResource AppBackgroundBrush}" Foreground="{DynamicResource TextPrimaryBrush}"
+                         HorizontalContentAlignment="Stretch" ScrollViewer.HorizontalScrollBarVisibility="Disabled"
+                         AutomationProperties.Name="{loc:Loc AliasTitle}">
+                  <ListBox.ItemTemplate>
+                    <DataTemplate>
+                      <Grid Margin="5,4">
+                        <Grid.ColumnDefinitions>
+                          <ColumnDefinition Width="*" />
+                          <ColumnDefinition Width="*" />
+                          <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+                        <TextBlock Text="{Binding Name}" FontWeight="SemiBold" TextWrapping="Wrap" Margin="0,0,8,0" />
+                        <TextBlock Grid.Column="1" Text="{Binding Relation}" TextWrapping="Wrap" />
+                        <TextBlock Grid.Column="2" Margin="8,0,0,0" Text="{Binding Books}" ToolTip="{loc:Loc AuthorBooks}" />
+                      </Grid>
+                    </DataTemplate>
+                  </ListBox.ItemTemplate>
+                </ListBox>
+                <WrapPanel>
+                  <Button x:Name="OpenAliasButton" Content="{loc:Loc AliasOpen}" Click="OpenAliasClicked" Padding="10,4" Margin="0,4,8,0">
+                    <Button.Style>
+                      <Style TargetType="Button">
+                        <Style.Triggers>
+                          <DataTrigger Binding="{Binding SelectedItem.Destination, ElementName=AliasList, FallbackValue={x:Null}}" Value="{x:Null}">
+                            <Setter Property="IsEnabled" Value="False" />
+                          </DataTrigger>
+                        </Style.Triggers>
+                      </Style>
+                    </Button.Style>
+                  </Button>
+                  <Button x:Name="EditAliasButton" Content="{loc:Loc AliasEdit}" Click="EditAliasClicked" Padding="10,4" Margin="0,4,8,0"
+                          IsEnabled="{Binding SelectedItems.Count, ElementName=AliasList}" />
+                  <Button x:Name="RemoveAliasButton" Content="{loc:Loc AliasRemove}" Click="RemoveAliasClicked" Padding="10,4" Margin="0,4,0,0"
+                          IsEnabled="{Binding SelectedItems.Count, ElementName=AliasList}" />
+                </WrapPanel>
+              </StackPanel>
+            </StackPanel>
+          </Border>
           <TextBlock Margin="0,10,0,0"><Run Text="{loc:Loc AuthorBooks}" /><Run Text=" · " /><Run Text="{Binding TotalBooks, Mode=OneWay}" /></TextBlock>
         </StackPanel>
         <DataGrid Grid.Row="4" Height="200" ItemsSource="{Binding Books}" AutoGenerateColumns="False" IsReadOnly="True" CanUserAddRows="False" EnableRowVirtualization="True" HeadersVisibility="Column" AutomationProperties.Name="{loc:Loc AuthorBooks}">

@@ -104,6 +104,7 @@ internal static class Program
                 await TagSelectionActionsSmoke.RunAsync();
                 await AuthorMergeSmoke.RunAsync();
                 await AuthorComparisonSmoke.RunAsync();
+                await AuthorAliasSmoke.RunAsync();
                 await AuthorDuplicateDiscoverySmoke.RunAsync();
                 await SeriesMergeSmoke.RunAsync();
                 await SeriesNumberSmoke.RunAsync();

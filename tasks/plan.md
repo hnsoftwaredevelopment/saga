@@ -1,4 +1,14 @@
-# Milestone 65 — auteurs vergelijken zoals boeken
+# Milestone 66 — aliassen en pseudoniemen
+
+[Saga P17 / KAN-276](https://hnsoftwaredevelopment.atlassian.net/browse/KAN-276) is klaar voor de handmatige test.
+
+1. KAN-459 bewaart relaties per bibliotheek, beschermt beide profielen bij opschoning en controleert op tegenstrijdige koppelingen en uitsluitingen.
+2. KAN-460 biedt twee routes in Auteurs beheren. Koppel een bestaand profiel of registreer een losse naam. Ondersteun zoeken, openen, wijzigen en ontkoppelen.
+3. KAN-461 controleert migratie, gegevensbehoud, zoekresultaten, vertalingen, beide thema’s en toetsenbordbediening. De gebruiker voert de [acceptatietest](../docs/manual-tests/milestone-66-checklist.md) uit.
+
+Gezamenlijke boekenlijsten vallen onder P18 / KAN-278.
+
+## Historie — Milestone 65 — auteurs vergelijken zoals boeken
 
 [Saga P16 / KAN-274](https://hnsoftwaredevelopment.atlassian.net/browse/KAN-274) is op 22 december 2026 getest en geaccepteerd. [PR #68](https://github.com/hnsoftwaredevelopment/saga/pull/68) is gemerged in [e002086](https://github.com/hnsoftwaredevelopment/saga/commit/e00208656d21b248aeca245951113af497b91140).
 

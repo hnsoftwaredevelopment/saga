@@ -2,7 +2,11 @@
 
 Native Windows desktop ebook library manager built with .NET 10, WPF, SQLite, CommunityToolkit.Mvvm, EF Core, and Syncfusion WPF DataGrid.
 
-## Current Status — Author comparison
+## Current Status — Author aliases
+
+Milestone 66 ([KAN-276](https://hnsoftwaredevelopment.atlassian.net/browse/KAN-276), P17) is ready for [manual acceptance](docs/manual-tests/milestone-66-checklist.md). In author management, select the main profile and add an existing author or register a name without creating another profile. Choose alias, pseudonym or alternate spelling. Search by either name and open linked profiles in both directions. Each profile keeps its own books and metadata. Combined book lists are tracked in [KAN-278](https://hnsoftwaredevelopment.atlassian.net/browse/KAN-278).
+
+## Milestone 65 — Author comparison
 
 Milestone 65 ([KAN-274](https://hnsoftwaredevelopment.atlassian.net/browse/KAN-274), P16) aligns the author comparison with the book merge preview. Use the left arrow beside a source field to update the result on the left. Each choice is independent. Only confirmation writes the merge. See the [acceptance checklist](docs/manual-tests/milestone-65-checklist.md).
 

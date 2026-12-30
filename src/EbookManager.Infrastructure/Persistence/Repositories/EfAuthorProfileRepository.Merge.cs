@@ -41,6 +41,9 @@ public sealed partial class EfAuthorProfileRepository
         if (current is null || current.Authors.Any(author => !preview.Authors.Any(old => old.Profile == author.Profile &&
             old.BookIds.Order().SequenceEqual(author.BookIds)))) return Reject(AuthorMergeStatus.Conflict);
         var sourceIds = ids.Where(id => id != selection.TargetId).ToArray();
+        if (await context.AuthorAliases.AnyAsync(a => sourceIds.Contains(a.OwnerId) ||
+            (a.LinkedId != null && sourceIds.Contains(a.LinkedId.Value)), token))
+            return Reject(AuthorMergeStatus.AliasConflict);
         // Project only metadata needed for final author ordering and duplicate keys, never cover blobs.
         var rows = await context.BookAuthors.AsNoTracking().Where(link =>
                 link.Book.BookAuthors.Any(source => sourceIds.Contains(source.AuthorId)))
