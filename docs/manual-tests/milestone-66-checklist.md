@@ -1,6 +1,6 @@
 # Milestone 66 — Aliassen en pseudoniemen
 
-[KAN-276](https://hnsoftwaredevelopment.atlassian.net/browse/KAN-276) · P17 · 22 december 2026 · Debug **2026.12.22.11** · handmatige acceptatie staat open.
+[KAN-276](https://hnsoftwaredevelopment.atlassian.net/browse/KAN-276) · P17 · 22 december 2026 · Debug **2026.12.22.11** · geaccepteerd op 30 december 2026. [PR #69](https://github.com/hnsoftwaredevelopment/saga/pull/69) is gemerged.
 
 Start `Builds\Debug\Saga.exe`. Gebruik voor hernoemen, importeren en samenvoegen een testbibliotheek. Kies twee auteurs met eigen boeken, bijvoorbeeld Alex Winter en Robin North. Noteer de boekaantallen en profielgegevens. Gebruik een derde auteur voor conflicten.
 

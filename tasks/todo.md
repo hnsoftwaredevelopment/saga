@@ -1,11 +1,11 @@
 # Milestone 66 — aliassen en pseudoniemen
 
-[Saga P17 / KAN-276](https://hnsoftwaredevelopment.atlassian.net/browse/KAN-276) is klaar voor de handmatige test.
+[Saga P17 / KAN-276](https://hnsoftwaredevelopment.atlassian.net/browse/KAN-276) is geaccepteerd op 30 december 2026. [PR #69](https://github.com/hnsoftwaredevelopment/saga/pull/69) is gemerged in [f62241b](https://github.com/hnsoftwaredevelopment/saga/commit/f62241b586f0340d3c1c1d9a3774bccf9857623b).
 
 - [x] Twee invoerroutes, drie relatietypen, navigatie en veilig ontkoppelen (KAN-459 en KAN-460).
 - [x] Eigen review, geautomatiseerde tests en WPF-smoketests (KAN-461).
-- [ ] Gebruiker voert de [handmatige checklist](../docs/manual-tests/milestone-66-checklist.md) uit.
-- [ ] Na expliciet akkoord mergen en de voortgang bijwerken. Tot die tijd blijft P17 op Todo / Te testen.
+- [x] Gebruiker heeft [Debug 2026.12.22.11](../docs/manual-tests/milestone-66-checklist.md) geaccepteerd.
+- [x] PR gemerged en Excel bijgewerkt. P17 staat als M66 op Done / Afgerond.
 
 ## Historie — Milestone 65 — auteurs vergelijken zoals boeken
 
@@ -27,7 +27,7 @@
 
 ## Backlog in Jira
 
-Van de 37 geregistreerde slices is P16 afgerond als M65. P17 staat als [M66](https://github.com/hnsoftwaredevelopment/saga/pull/69) op Ready to test. De overige 35 staan op Nog doen. Excel telt P17 tot acceptatie mee bij de 36 Todo-slices. Zie [het Jira-overzicht](../docs/jira-backlog.md) en [de registratie](jira-backlog.json). De registratie zelf is KAN-261 en telt niet als nieuwe functionele slice. Subtaken worden bij de concrete afbakening toegevoegd.
+Van de 37 geregistreerde slices zijn P16 en P17 afgerond als M65 en M66. De overige 35 staan op Nog doen. Zie [het Jira-overzicht](../docs/jira-backlog.md) en [de registratie](jira-backlog.json). De registratie zelf is KAN-261 en telt niet als nieuwe functionele slice. Subtaken worden bij de concrete afbakening toegevoegd.
 
 ## Historie — Milestone 63 geaccepteerd en gemerged
 

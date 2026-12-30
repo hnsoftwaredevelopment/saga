@@ -1,8 +1,8 @@
 # Saga — Jira-backlog
 
-Stand 22 december 2026. De 37 oorspronkelijke Todo-slices uit het bestaande Excel-overzicht zijn één-op-één geregistreerd onder [Saga (KAN-157)](https://hnsoftwaredevelopment.atlassian.net/browse/KAN-157). De registratie zelf wordt gevolgd in [KAN-261](https://hnsoftwaredevelopment.atlassian.net/browse/KAN-261).
+Stand 30 december 2026. De 37 oorspronkelijke Todo-slices uit het bestaande Excel-overzicht zijn één-op-één geregistreerd onder [Saga (KAN-157)](https://hnsoftwaredevelopment.atlassian.net/browse/KAN-157). De registratie zelf wordt gevolgd in [KAN-261](https://hnsoftwaredevelopment.atlassian.net/browse/KAN-261).
 
-Van de 36 resterende stories staat P17 op **Ready to test** met subtaken KAN-459, KAN-460 en KAN-461. De overige 35 staan op **Nog doen**, met team **DevTeam**, label `saga`, `saga-backlog`, een onderwerp-label en hun stabiele roadmap-ID. `later` en `op-verzoek` behouden het onderscheid uit de roadmap. De criteria zijn voorlopig: vóór de bouw stemmen we de concrete slice af. Subtaken volgen wanneer die afbakening helder is. Er zijn geen deadlines of nieuwe uitvoeringsbesluiten toegevoegd.
+De 35 resterende stories staan op **Nog doen**, met team **DevTeam**, label `saga`, `saga-backlog`, een onderwerp-label en hun stabiele roadmap-ID. `later` en `op-verzoek` behouden het onderscheid uit de roadmap. De criteria zijn voorlopig: vóór de bouw stemmen we de concrete slice af. Subtaken volgen wanneer die afbakening helder is. Er zijn geen deadlines of nieuwe uitvoeringsbesluiten toegevoegd.
 
 Het bestaande Excel-overzicht blijft staan in `artifacts/outputs/saga-roadmap-20261103/Saga-voortgang.xlsx`. De bronkolom van alle Todo-rijen verwijst nu naar de bijbehorende Jira-story. [De lokale registratie](../tasks/jira-backlog.json) bewaart daarnaast de oorspronkelijke bron, scope, criteria, afhankelijkheden en Jira-sleutel. Bij vervolgwerk eerst op die sleutel of het `saga-pXX`-label controleren; niet opnieuw aanmaken.
 
@@ -25,7 +25,6 @@ Het bestaande Excel-overzicht blijft staan in `artifacts/outputs/saga-roadmap-20
 | P13 | Omslagen en metadata zoeken | [KAN-279 — Metadata voor één boek zoeken](https://hnsoftwaredevelopment.atlassian.net/browse/KAN-279) | Later |
 | P14 | Omslagen en metadata zoeken | [KAN-275 — Gevonden metadata vergelijken en overnemen](https://hnsoftwaredevelopment.atlassian.net/browse/KAN-275) | Later |
 | P15 | Omslagen en metadata zoeken | [KAN-277 — CBR-omslag uit eerste archiefafbeelding kiezen](https://hnsoftwaredevelopment.atlassian.net/browse/KAN-277) | Later |
-| P17 | Auteursbeheer | [KAN-276 — Aliases en pseudoniemen aan een auteursprofiel koppelen](https://hnsoftwaredevelopment.atlassian.net/browse/KAN-276) | [M66 Te testen](manual-tests/milestone-66-checklist.md) |
 | P18 | Auteursbeheer | [KAN-278 — Boeken onder gekoppelde auteursnamen gezamenlijk tonen](https://hnsoftwaredevelopment.atlassian.net/browse/KAN-278) | Later |
 | P19 | Auteursbeheer | [KAN-280 — Geboorte- en overlijdensdatum bij auteurs](https://hnsoftwaredevelopment.atlassian.net/browse/KAN-280) | Later |
 | P21 | Auteursbeheer | [KAN-281 — Meer afwijkende auteursnaamvarianten herkennen](https://hnsoftwaredevelopment.atlassian.net/browse/KAN-281) | Later |
@@ -49,11 +48,13 @@ Het bestaande Excel-overzicht blijft staan in `artifacts/outputs/saga-roadmap-20
 
 ## Afgeronde slices
 
+P17 is uitgevoerd als **M66** en op 30 december 2026 geaccepteerd. [PR #69](https://github.com/hnsoftwaredevelopment/saga/pull/69) is gemerged. [KAN-276](https://hnsoftwaredevelopment.atlassian.net/browse/KAN-276), KAN-459, KAN-460 en KAN-461 zijn afgerond.
+
 P16 is uitgevoerd als **M65**. De gebruiker heeft de auteursvergelijking op 22 december 2026 geaccepteerd. [PR #68](https://github.com/hnsoftwaredevelopment/saga/pull/68) is gemerged. [KAN-274](https://hnsoftwaredevelopment.atlassian.net/browse/KAN-274), KAN-441 en KAN-442 staan op Gereed.
 
 ## Voortgang en onderhoud
 
-Milestone 64 is door de gebruiker getest en geaccepteerd; [PR #66](https://github.com/hnsoftwaredevelopment/saga/pull/66) is gemerged. [KAN-158](https://hnsoftwaredevelopment.atlassian.net/browse/KAN-158) en de drie subtaken staan op Gereed. Na M65 telt het overzicht **67 Done en 36 Todo** van 103 functionele slices, afgerond **65% en 35%**. De administratieve registratiestory telt niet als extra functionele slice.
+Milestone 64 is door de gebruiker getest en geaccepteerd; [PR #66](https://github.com/hnsoftwaredevelopment/saga/pull/66) is gemerged. [KAN-158](https://hnsoftwaredevelopment.atlassian.net/browse/KAN-158) en de drie subtaken staan op Gereed. Na M66 telt het overzicht **68 Done en 35 Todo** van 103 functionele slices, afgerond **66% en 34%**. De administratieve registratiestory telt niet als extra functionele slice.
 
 Tien afhankelijkheden tussen bestaande pipeline-items zijn als Jira Blocks-koppelingen vastgelegd. Externe voorwaarden, zoals een bruikbare Nederlandse metadata-API, blijven in de beschrijving staan. De ingetrokken proef Tag splitsen is niet opgenomen. Afgeronde functionaliteit is niet opnieuw als Todo aangemaakt.
 

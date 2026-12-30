@@ -1,10 +1,10 @@
 # Milestone 66 — aliassen en pseudoniemen
 
-[Saga P17 / KAN-276](https://hnsoftwaredevelopment.atlassian.net/browse/KAN-276) is klaar voor de handmatige test.
+[Saga P17 / KAN-276](https://hnsoftwaredevelopment.atlassian.net/browse/KAN-276) is geaccepteerd op 30 december 2026. [PR #69](https://github.com/hnsoftwaredevelopment/saga/pull/69) is gemerged in [f62241b](https://github.com/hnsoftwaredevelopment/saga/commit/f62241b586f0340d3c1c1d9a3774bccf9857623b).
 
 1. KAN-459 bewaart relaties per bibliotheek, beschermt beide profielen bij opschoning en controleert op tegenstrijdige koppelingen en uitsluitingen.
 2. KAN-460 biedt twee routes in Auteurs beheren. Koppel een bestaand profiel of registreer een losse naam. Ondersteun zoeken, openen, wijzigen en ontkoppelen.
-3. KAN-461 controleert migratie, gegevensbehoud, zoekresultaten, vertalingen, beide thema’s en toetsenbordbediening. De gebruiker voert de [acceptatietest](../docs/manual-tests/milestone-66-checklist.md) uit.
+3. KAN-461 controleert migratie, gegevensbehoud, zoekresultaten, vertalingen, beide thema’s en toetsenbordbediening. De gebruiker heeft de [Debug-build](../docs/manual-tests/milestone-66-checklist.md) geaccepteerd.
 
 Gezamenlijke boekenlijsten vallen onder P18 / KAN-278.
 

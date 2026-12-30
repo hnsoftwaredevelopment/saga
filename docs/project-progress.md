@@ -4,9 +4,11 @@ Het door de gebruiker geaccepteerde Excel-overzicht staat lokaal in `artifacts\o
 
 Werk het bestaande bestand gericht bij aan het begin en einde van een slice en bij gebruikersacceptatie/merge. Behoud gebruikerswijzigingen, Excel-tabel, filters, formules, validaties en de grafiek. Bouw het overzicht niet opnieuw op vanuit een oude dataset. De tabbladen zijn **Voortgang** en **Slices**; zoek slices op ID in plaats van op een vast rijnummer.
 
-## Actuele stand op 22 december 2026
+## Actuele stand op 30 december 2026
 
-Milestone 66 ([KAN-276](https://hnsoftwaredevelopment.atlassian.net/browse/KAN-276)) staat op **Todo / Te testen** in de bestaande rij P17. De [handmatige test](manual-tests/milestone-66-checklist.md) en toestemming voor de merge staan open.
+Milestone 66 ([KAN-276](https://hnsoftwaredevelopment.atlassian.net/browse/KAN-276)) is [geaccepteerd](manual-tests/milestone-66-checklist.md) en [PR #69](https://github.com/hnsoftwaredevelopment/saga/pull/69) is gemerged. P17 staat als M66 op Done / Afgerond. De 103 slices tellen **68 Done en 35 Todo** (66% en 34%). Binnen Auteursbeheer zijn 6 van 10 slices afgerond.
+
+## Historie op 22 december 2026
 
 Milestone 65, auteurs vergelijken zoals boeken, is getest en geaccepteerd. [PR #68](https://github.com/hnsoftwaredevelopment/saga/pull/68) is gemerged. De bestaande rij P16 ([KAN-274](https://hnsoftwaredevelopment.atlassian.net/browse/KAN-274)) staat als M65 op Done / Afgerond. De 103 slices tellen **67 Done en 36 Todo** (65% en 35%). Binnen Auteursbeheer zijn 5 van 10 slices afgerond.
 
