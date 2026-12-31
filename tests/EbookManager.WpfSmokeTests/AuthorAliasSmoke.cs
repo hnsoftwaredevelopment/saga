@@ -1,6 +1,7 @@
 using System.IO;
 using System.Windows;
 using System.Windows.Controls;
+using System.Windows.Input;
 using System.Windows.Media;
 using System.Windows.Media.Imaging;
 using System.Windows.Threading;
@@ -27,8 +28,16 @@ internal static class AuthorAliasSmoke
             await using (var db = factory.Create(dir.FullName))
             {
                 await db.Database.MigrateAsync();
-                foreach (var name in new[] { "Alex Winter", "Robin North" })
-                    db.Authors.Add(new AuthorEntity { Id = Guid.NewGuid(), Name = name, NormalizedName = name.ToLowerInvariant(), Biography = name });
+                var authors = new[] { "Alex Winter", "Robin North" }.Select(name =>
+                    new AuthorEntity { Id = Guid.NewGuid(), Name = name, NormalizedName = name.ToLowerInvariant(), Biography = name }).ToArray();
+                void AddBook(string title, params AuthorEntity[] credits) => db.Books.Add(new BookEntity
+                {
+                    Id = Guid.NewGuid(), Title = title, NormalizedTitle = title.ToLowerInvariant(), DuplicateKey = title,
+                    BookAuthors = credits.Select((a, i) => new BookAuthorEntity { Author = a, Order = i }).ToList()
+                });
+                AddBook("First Snow", authors[0]);
+                AddBook("North Wind", authors[1]);
+                AddBook("Winter Sky", authors[1], authors[0]);
                 await db.SaveChangesAsync();
             }
             var repo = new EfAuthorProfileRepository(factory, dir.FullName);
@@ -43,6 +52,21 @@ internal static class AuthorAliasSmoke
                 list.SelectedIndex = 0;
                 await UntilAsync(() => vm.CanEdit);
                 var owner = vm.SelectedAuthorId;
+                var toggle = (CheckBox)window.FindName("LinkedBooksToggle");
+                var grid = (DataGrid)window.FindName("AuthorBooksGrid");
+                Require(!toggle.IsVisible && vm.TotalBooks == 2, "Unlinked author should only see own books.");
+                async Task ToggleBooksAsync(bool combined)
+                {
+                    Require(toggle.IsVisible && toggle.Focus(), "Linked books switch is not accessible.");
+                    var source = PresentationSource.FromVisual(toggle);
+                    foreach (var routed in new[] { Keyboard.KeyDownEvent, Keyboard.KeyUpEvent })
+                        toggle.RaiseEvent(new KeyEventArgs(Keyboard.PrimaryDevice, source, Environment.TickCount, Key.Space)
+                            { RoutedEvent = routed });
+                    await UntilAsync(() => !vm.IsWorking && vm.IncludeLinkedBooks == combined);
+                    Require(toggle.IsChecked == combined && grid.Items.Count == (combined ? 3 : 2) &&
+                        vm.TotalBooks == grid.Items.Count, "Wrong checkbox, rows or count.");
+                    Require(vm.Books.Last().Authors == "Robin North, Alex Winter", "Shared credits are out of order.");
+                }
                 var aliases = (ListBox)window.FindName("AliasList");
                 var add = (Button)window.FindName("AddAliasButton");
                 var open = (Button)window.FindName("OpenAliasButton");
@@ -90,9 +114,16 @@ internal static class AuthorAliasSmoke
                     Click((Button)dialog.FindName("SaveAlias"));
                 });
                 Require(vm.Aliases.Single().Link.Kind == AuthorAliasKind.Pseudonym && open.IsEnabled, "Linked author missing.");
+                vm.Biography = "Unsaved";
+                await ToggleBooksAsync(true);
+                Require(vm.Biography == "Unsaved" && vm.HasChanges, "Toggle lost an unsaved draft.");
+                vm.DiscardChanges();
                 Click(open);
                 await UntilAsync(() => vm.Name == "Robin North" && !vm.IsWorking);
                 Require(!add.IsEnabled && vm.Aliases.Single().Destination == owner, "Reverse link or chain guard missing.");
+                Require(toggle.IsChecked == false && vm.TotalBooks == 2, "Profile switch did not reset the book scope.");
+                await ToggleBooksAsync(true);
+                await ToggleBooksAsync(false);
                 aliases.SelectedIndex = 0;
                 Click(open);
                 await UntilAsync(() => vm.SelectedAuthorId == owner && !vm.IsWorking);
@@ -124,11 +155,14 @@ internal static class AuthorAliasSmoke
                 foreach (var theme in new[] { "Light", "Dark" })
                 {
                     SetTheme(theme);
+                    await ToggleBooksAsync(true);
                     window.UpdateLayout();
                     ((ScrollViewer)window.FindName("ProfileScrollViewer")).ScrollToEnd();
                     await IdleAsync();
-                    Capture(window, "aliases-" + theme);
+                    Capture(window, "linked-books-" + theme);
+                    await ToggleBooksAsync(false);
                 }
+                Console.WriteLine("PASS: linked books switch by Space in both themes, keep drafts and reset on profile change.");
                 Console.WriteLine("PASS: author aliases support both entry modes, cancel, search, type changes, two-way navigation and keyboard focus.");
             }
             finally { window.Close(); SetTheme("Light"); }

@@ -1037,5 +1037,6 @@ Es wurden keine in Konflikt stehenden Daten überschrieben. Beheben Sie das geme
   <data name="AliasRefreshFailed" xml:space="preserve"><value>Gespeichert. Öffnen Sie die Autorenverwaltung erneut.</value></data>
   <data name="AliasMergeBlocked" xml:space="preserve"><value>Ein zu löschendes Profil hat Aliasverknüpfungen. Lösen Sie diese zuerst oder behalten Sie das Profil.</value></data>
   <data name="AliasDifferentBlocked" xml:space="preserve"><value>Prüfen Sie, ob beide Autoren existieren und nicht über Aliasse verknüpft sind.</value></data>
+  <data name="AuthorIncludeLinkedBooks" xml:space="preserve"><value>Auch Bücher verknüpfter Autoren anzeigen</value></data>
 </root>
 

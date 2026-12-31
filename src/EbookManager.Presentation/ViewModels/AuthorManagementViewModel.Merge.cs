@@ -96,15 +96,13 @@ public sealed partial class AuthorManagementViewModel
             original = change.Profile;
             Aliases = [];
             SetMergeAuthors([]);
-            Books = [];
-            TotalBooks = 0;
+            SetBookPage(new([], 0), false);
             ApplyProfile(null);
             if (!await SearchCoreAsync(change.Profile!.Name)) throw new InvalidOperationException("Merged author index reload failed.");
             if (disposed) return true;
             var summary = Authors.FirstOrDefault(author => author.Id == selection.TargetId);
             if (summary is null) throw new InvalidOperationException("Merged author index is unavailable.");
-            Books = await Task.Run(() => repository.ListBooksAsync(selection.TargetId, 0, 200, lifetime.Token), lifetime.Token);
-            TotalBooks = summary.BookCount;
+            SetBookPage(await ReadBookPageAsync(selection.TargetId, false), false);
             var photo = original!.PhotoRelativePath is null ? null : await photos.ReadAsync(original.Id, original.PhotoRelativePath, lifetime.Token);
             if (disposed) return true;
             Aliases = await ReadAliasesAsync(selection.TargetId);

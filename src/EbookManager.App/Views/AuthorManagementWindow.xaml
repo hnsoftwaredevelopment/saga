@@ -5,6 +5,12 @@
         Title="{loc:Loc AuthorManagementTitle}" Width="1080" Height="760" MinWidth="820" MinHeight="520"
         WindowStartupLocation="CenterOwner" Background="{DynamicResource AppBackgroundBrush}" Foreground="{DynamicResource TextPrimaryBrush}">
   <Window.Resources>
+    <BooleanToVisibilityConverter x:Key="Visible" />
+    <Style x:Key="AuthorBookText" TargetType="TextBlock">
+      <Setter Property="Margin" Value="5,3" />
+      <Setter Property="TextWrapping" Value="Wrap" />
+      <Setter Property="ToolTip" Value="{Binding Text, RelativeSource={RelativeSource Self}}" />
+    </Style>
     <SolidColorBrush x:Key="BorderBrush" Color="{DynamicResource TextSecondaryColor}" />
     <Style TargetType="Label"><Setter Property="Foreground" Value="{DynamicResource TextPrimaryBrush}" /></Style>
   </Window.Resources>
@@ -161,10 +167,31 @@
               </StackPanel>
             </StackPanel>
           </Border>
+          <CheckBox x:Name="LinkedBooksToggle" Margin="0,12,0,0" Foreground="{DynamicResource TextPrimaryBrush}"
+                    Visibility="{Binding HasLinkedProfiles, Converter={StaticResource Visible}}"
+                    IsChecked="{Binding IncludeLinkedBooks, Mode=OneWay}" Click="LinkedBooksClicked"
+                    AutomationProperties.Name="{loc:Loc AuthorIncludeLinkedBooks}">
+            <TextBlock Text="{loc:Loc AuthorIncludeLinkedBooks}" TextWrapping="Wrap" />
+          </CheckBox>
           <TextBlock Margin="0,10,0,0"><Run Text="{loc:Loc AuthorBooks}" /><Run Text=" · " /><Run Text="{Binding TotalBooks, Mode=OneWay}" /></TextBlock>
         </StackPanel>
-        <DataGrid Grid.Row="4" Height="200" ItemsSource="{Binding Books}" AutoGenerateColumns="False" IsReadOnly="True" CanUserAddRows="False" EnableRowVirtualization="True" HeadersVisibility="Column" AutomationProperties.Name="{loc:Loc AuthorBooks}">
-          <DataGrid.Columns><DataGridTextColumn Header="{loc:Loc Title}" Binding="{Binding Title}" Width="*" MinWidth="200" /><DataGridTextColumn Header="{loc:Loc Series}" Binding="{Binding Series}" Width="160" /></DataGrid.Columns>
+        <DataGrid x:Name="AuthorBooksGrid" Grid.Row="4" Height="200" ItemsSource="{Binding Books}"
+                  AutoGenerateColumns="False" IsReadOnly="True" CanUserAddRows="False" EnableRowVirtualization="True"
+                  HeadersVisibility="Column" GridLinesVisibility="None" AutomationProperties.Name="{loc:Loc AuthorBooks}"
+                  Background="{DynamicResource PanelBackgroundBrush}" RowBackground="{DynamicResource PanelBackgroundBrush}"
+                  Foreground="{DynamicResource TextPrimaryBrush}">
+          <DataGrid.ColumnHeaderStyle>
+            <Style TargetType="DataGridColumnHeader">
+              <Setter Property="Background" Value="{DynamicResource GridHeaderBackgroundBrush}" />
+              <Setter Property="Foreground" Value="{DynamicResource TextPrimaryBrush}" />
+              <Setter Property="Padding" Value="6,4" />
+            </Style>
+          </DataGrid.ColumnHeaderStyle>
+          <DataGrid.Columns>
+            <DataGridTextColumn Header="{loc:Loc Title}" Binding="{Binding Title}" Width="2*" MinWidth="130" ElementStyle="{StaticResource AuthorBookText}" />
+            <DataGridTextColumn Header="{loc:Loc Authors}" Binding="{Binding Authors}" Width="2*" MinWidth="120" ElementStyle="{StaticResource AuthorBookText}" />
+            <DataGridTextColumn Header="{loc:Loc Series}" Binding="{Binding Series}" Width="*" MinWidth="80" ElementStyle="{StaticResource AuthorBookText}" />
+          </DataGrid.Columns>
         </DataGrid>
         <Button Grid.Row="5" Content="{loc:Loc AuthorLoadMore}" IsEnabled="{Binding HasMoreBooks}" Click="MoreBooksClicked" Margin="0,8,0,0" HorizontalAlignment="Left" />
       </Grid>

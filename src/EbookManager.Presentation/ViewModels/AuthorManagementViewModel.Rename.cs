@@ -61,9 +61,6 @@ public sealed partial class AuthorManagementViewModel
             original = result.Change.Profile;
             Aliases = [];
             ApplyProfile(savedPhoto);
-            // Titles and series did not change: keep the loaded pages in their existing title order.
-            TotalBooks = result.Change.Books.Count;
-            OnPropertyChanged(nameof(HasMoreBooks));
             RenameWarnings = result.Warnings;
             StatusMessage = string.Format(CultureInfo.CurrentCulture,
                 localize(result.Warnings.Count == 0 ? "AuthorRenameSaved" : "AuthorRenameSavedWithWarnings"),
@@ -71,7 +68,7 @@ public sealed partial class AuthorManagementViewModel
             IsError = result.Warnings.Count > 0;
             await SearchCoreAsync(result.Change.Profile!.Name);
             if (Authors.FirstOrDefault(author => author.Id == original?.Id) is { } renamedAuthor) SetMergeAuthors([renamedAuthor]);
-            try { Aliases = await ReadAliasesAsync(preview.Profile.Id); }
+            try { await RefreshAuthorBooksAsync(preview.Profile.Id, retainLoadedPages: true); }
             catch (Exception) { if (!disposed) SetStatus("AliasRefreshFailed", true); }
             return true;
         }

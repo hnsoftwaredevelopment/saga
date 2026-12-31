@@ -89,8 +89,8 @@ public sealed partial class LibraryDbContextTests
         public Task<AuthorPage> SearchAsync(string query, int skip, int take, CancellationToken token) => FailSearch
             ? throw new IOException("Simulated index reload failure") : inner.SearchAsync(query, skip, take, token);
         public Task<AuthorProfile?> GetAsync(Guid id, CancellationToken token) => inner.GetAsync(id, token);
-        public Task<IReadOnlyList<AuthorBook>> ListBooksAsync(Guid id, int skip, int take, CancellationToken token) =>
-            FailLoads ? throw new IOException("Simulated reload failure") : inner.ListBooksAsync(id, skip, take, token);
+        public Task<AuthorBookPage> ListBooksAsync(Guid id, bool includeLinked, int skip, int take, CancellationToken token) =>
+            FailLoads ? throw new IOException("Simulated reload failure") : inner.ListBooksAsync(id, includeLinked, skip, take, token);
         public Task<AuthorProfileSaveStatus> SaveAsync(AuthorProfile original, AuthorProfile updated, CancellationToken token) => inner.SaveAsync(original, updated, token);
     }
 }

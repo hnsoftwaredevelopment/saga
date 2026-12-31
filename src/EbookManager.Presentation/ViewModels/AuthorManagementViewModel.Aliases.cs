@@ -10,6 +10,7 @@ public sealed partial class AuthorManagementViewModel
 {
     [ObservableProperty]
     [NotifyPropertyChangedFor(nameof(CanAddAlias))]
+    [NotifyPropertyChangedFor(nameof(HasLinkedProfiles))]
     private IReadOnlyList<AliasRow> aliases = [];
 
     public string CurrentQuery => currentQuery;
@@ -51,7 +52,7 @@ public sealed partial class AuthorManagementViewModel
                 SetStatus("Alias" + result, true);
                 return false;
             }
-            Aliases = await ReadAliasesAsync(id);
+            await RefreshAuthorBooksAsync(id);
             if (!await SearchCoreAsync(currentQuery)) { SetStatus("AliasRefreshFailed", true); return true; }
             if (Authors.FirstOrDefault(x => x.Id == id) is { } selected) SetMergeAuthors([selected]);
             SetStatus("AliasSaved", false);

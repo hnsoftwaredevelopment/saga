@@ -109,7 +109,7 @@ public sealed class AuthorDuplicateIndexTests
         public Task<AuthorPage> SearchAsync(string query, int skip, int take, CancellationToken token)
         { token.ThrowIfCancellationRequested(); Skips.Add(skip); return Task.FromResult(new AuthorPage(rows.Skip(skip).Take(take).ToArray(), rows.Length)); }
         public Task<AuthorProfile?> GetAsync(Guid id, CancellationToken token) => throw new NotSupportedException();
-        public Task<IReadOnlyList<AuthorBook>> ListBooksAsync(Guid id, int skip, int take, CancellationToken token) => throw new NotSupportedException();
+        public Task<AuthorBookPage> ListBooksAsync(Guid id, bool includeLinked, int skip, int take, CancellationToken token) => throw new NotSupportedException();
         public Task<AuthorProfileSaveStatus> SaveAsync(AuthorProfile original, AuthorProfile updated, CancellationToken token) => throw new NotSupportedException();
     }
 }

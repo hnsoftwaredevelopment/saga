@@ -2,7 +2,11 @@
 
 Native Windows desktop ebook library manager built with .NET 10, WPF, SQLite, CommunityToolkit.Mvvm, EF Core, and Syncfusion WPF DataGrid.
 
-## Current Status — Author aliases
+## Current Status — Linked author books
+
+Milestone 67 ([KAN-278](https://hnsoftwaredevelopment.atlassian.net/browse/KAN-278)) is ready for [acceptance](docs/manual-tests/milestone-67-checklist.md). Author management can show books from all explicitly linked profiles together. Each book appears once with its original credits. Selecting another profile restores its own list.
+
+## Milestone 66 — Author aliases
 
 Milestone 66 ([KAN-276](https://hnsoftwaredevelopment.atlassian.net/browse/KAN-276), P17) was [accepted](docs/manual-tests/milestone-66-checklist.md) on 30 December 2026 and merged in [PR #69](https://github.com/hnsoftwaredevelopment/saga/pull/69). In author management, select the main profile and add an existing author or register a name without creating another profile. Choose alias, pseudonym or alternate spelling. Search by either name and open linked profiles in both directions. Each profile keeps its own books and metadata. Combined book lists are tracked in [KAN-278](https://hnsoftwaredevelopment.atlassian.net/browse/KAN-278).
 

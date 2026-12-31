@@ -142,7 +142,8 @@ internal static class AuthorMergeSmoke
             return Task.FromResult(new AuthorPage(all.Skip(skip).Take(take).Select(profile => new AuthorSummary(profile.Id, profile.Name, Merges > 0 ? 2 : 1)).ToArray(), all.Length));
         }
         public async Task<AuthorProfile?> GetAsync(Guid id, CancellationToken token) { await Task.Delay(30, token); return profiles.SingleOrDefault(profile => profile.Id == id); }
-        public Task<IReadOnlyList<AuthorBook>> ListBooksAsync(Guid id, int skip, int take, CancellationToken token) => Task.FromResult<IReadOnlyList<AuthorBook>>(books.Take(Merges > 0 ? 2 : 1).Skip(skip).Take(take).ToArray());
+        public Task<AuthorBookPage> ListBooksAsync(Guid id, bool includeLinked, int skip, int take, CancellationToken token) =>
+            Task.FromResult(new AuthorBookPage(books.Take(Merges > 0 ? 2 : 1).Skip(skip).Take(take).ToArray(), Merges > 0 ? 2 : 1));
         public Task<AuthorProfileSaveStatus> SaveAsync(AuthorProfile original, AuthorProfile updated, CancellationToken token) => throw new NotSupportedException();
         public Task<AuthorMergePreview?> PreviewAsync(IReadOnlyCollection<Guid> ids, CancellationToken token) => Task.FromResult<AuthorMergePreview?>(
             new(profiles.Where(profile => ids.Contains(profile.Id)).Select((profile, index) => new AuthorRenamePreview(profile, [books[index].Id])).ToArray()));

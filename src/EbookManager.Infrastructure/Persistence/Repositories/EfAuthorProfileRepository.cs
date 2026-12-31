@@ -52,13 +52,35 @@ public sealed partial class EfAuthorProfileRepository(LibraryDbContextFactory fa
             .SingleOrDefaultAsync(cancellationToken);
     }
 
-    public async Task<IReadOnlyList<AuthorBook>> ListBooksAsync(Guid authorId, int skip, int take, CancellationToken cancellationToken)
+    public async Task<AuthorBookPage> ListBooksAsync(Guid authorId, bool includeLinked, int skip, int take,
+        CancellationToken cancellationToken)
     {
         ValidatePage(skip, take);
         await using var context = factory.Create(libraryPath);
-        return await context.BookAuthors.AsNoTracking().Where(x => x.AuthorId == authorId)
-            .OrderBy(x => x.Book.NormalizedTitle).ThenBy(x => x.BookId).Skip(skip).Take(take)
-            .Select(x => new AuthorBook(x.BookId, x.Book.Title, x.Book.Series)).ToListAsync(cancellationToken);
+        var credits = context.BookAuthors.Where(a => a.AuthorId == authorId);
+        if (includeLinked)
+        {
+            // Only explicit profile links participate. A matching standalone name is never a link.
+            var owner = await context.AuthorAliases.Where(a => a.LinkedId == authorId)
+                .Select(a => (Guid?)a.OwnerId).SingleOrDefaultAsync(cancellationToken) ?? authorId;
+            var linked = context.AuthorAliases.Where(a => a.OwnerId == owner && a.LinkedId != null)
+                .Select(a => a.LinkedId!.Value);
+            credits = context.BookAuthors.Where(a => a.AuthorId == owner || linked.Contains(a.AuthorId));
+        }
+
+        // Page books, not credits: multiple matching names still produce just one row.
+        var books = context.Books.AsNoTracking().Where(b => credits.Select(a => a.BookId).Contains(b.Id));
+        var total = await books.CountAsync(cancellationToken);
+        var rows = await books.OrderBy(b => b.NormalizedTitle).ThenBy(b => b.Id).Skip(skip).Take(take)
+            .Select(b => new
+            {
+                b.Id, b.Title, b.Series,
+                Names = b.BookAuthors.OrderBy(a => a.Order).Select(a => a.Author.Name).ToArray()
+            }).ToListAsync(cancellationToken);
+        return new(rows.Select(b => new AuthorBook(b.Id, b.Title, b.Series)
+        {
+            Authors = string.Join(", ", b.Names)
+        }).ToArray(), total);
     }
 
     public async Task<AuthorProfileSaveStatus> SaveAsync(AuthorProfile original, AuthorProfile updated, CancellationToken cancellationToken)

@@ -43,6 +43,23 @@ public sealed partial class AuthorManagementViewModelTests
     }
 
     [Fact]
+    public async Task Rename_refreshes_credits_without_dropping_loaded_pages()
+    {
+        var repository = new Repository
+        {
+            AuthorBooks = Enumerable.Range(0, 205).Select(i => new AuthorBook(Guid.NewGuid(), $"Title {i:D3}", null)).ToArray()
+        };
+        var service = new RenameService(repository) { ResultBooks = repository.AuthorBooks };
+        using var vm = new AuthorManagementViewModel(repository, new Photos(), key => key, service);
+        await vm.SelectAsync(new(repository.Profile.Id, "Author", 205));
+        await vm.LoadMoreBooksAsync();
+        repository.AuthorBooks = repository.AuthorBooks.Select(b => b with { Authors = "Renamed" }).ToArray();
+        (await vm.RenameAsync((await vm.PreviewRenameAsync())!, "Renamed")).Should().BeTrue();
+        vm.Books.Should().HaveCount(205).And.OnlyContain(b => b.Authors == "Renamed");
+        vm.HasMoreBooks.Should().BeFalse();
+    }
+
+    [Fact]
     public async Task Selecting_an_author_clears_file_warnings_from_the_previous_rename()
     {
         var repository = new Repository();

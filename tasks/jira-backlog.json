@@ -420,9 +420,9 @@
       "Topic": "Auteursbeheer",
       "Slice": "Boeken onder gekoppelde auteursnamen gezamenlijk tonen",
       "Status": "Todo",
-      "Stage": "Later",
-      "Basis": "Schatting",
-      "Priority": "Later",
+      "Stage": "Te testen",
+      "Basis": "Afgesproken",
+      "Priority": "Volgende",
       "Dependency": "Aliasregistratie",
       "Source": "https://github.com/hnsoftwaredevelopment/saga/blob/main/docs/feature-requests/author-profiles.md",
       "key": "KAN-278",
@@ -430,14 +430,16 @@
         "saga",
         "saga-auteurs",
         "saga-backlog",
-        "saga-p18",
-        "later"
+        "saga-p18"
       ],
       "dependsOn": [
         "P17"
       ],
       "summary": "Saga P18 — Boeken onder gekoppelde auteursnamen gezamenlijk tonen",
-      "description": "Als gebruiker wil ik boeken onder gekoppelde auteursnamen gezamenlijk bekijken zodat ik het werk van één persoon bij elkaar zie.\n\nRoadmap: P18 — Auteursbeheer.\nStatus: Nog doen; Later; basis: Schatting. Dit is een voorlopige backlogwens. Registratie geeft geen startbesluit; de precieze slice wordt vóór uitvoering afgestemd.\n\nScope en bestaande afspraken\nVervolg op aliases; verandert originele boekmetadata niet vanzelf.\n\nVoorlopige acceptatiecriteria\n- Een auteursprofiel kan boeken van zijn bewust gekoppelde aliases tonen.\n- Boeken worden niet dubbel geteld en originele auteursmetadata blijft behouden; gedrag na ontkoppelen is controleerbaar.\n\nAfhankelijkheden: Aliasregistratie Roadmap-items: P17.\n\nBron: https://github.com/hnsoftwaredevelopment/saga/blob/main/docs/feature-requests/author-profiles.md\nVoortgang: artifacts/outputs/saga-roadmap-20261103/Saga-voortgang.xlsx (rij-ID P18).",
+      "milestone": "M67",
+      "subtasks": ["KAN-514", "KAN-515"],
+      "description": "Toon op verzoek de unieke boeken van expliciet gekoppelde profielen met de oorspronkelijke auteurs. Handmatige acceptatie staat open.",
+      "originalDescription": "Als gebruiker wil ik boeken onder gekoppelde auteursnamen gezamenlijk bekijken zodat ik het werk van één persoon bij elkaar zie.\n\nRoadmap: P18 — Auteursbeheer.\nStatus: Nog doen; Later; basis: Schatting. Dit is een voorlopige backlogwens. Registratie geeft geen startbesluit; de precieze slice wordt vóór uitvoering afgestemd.\n\nScope en bestaande afspraken\nVervolg op aliases; verandert originele boekmetadata niet vanzelf.\n\nVoorlopige acceptatiecriteria\n- Een auteursprofiel kan boeken van zijn bewust gekoppelde aliases tonen.\n- Boeken worden niet dubbel geteld en originele auteursmetadata blijft behouden; gedrag na ontkoppelen is controleerbaar.\n\nAfhankelijkheden: Aliasregistratie Roadmap-items: P17.\n\nBron: https://github.com/hnsoftwaredevelopment/saga/blob/main/docs/feature-requests/author-profiles.md\nVoortgang: artifacts/outputs/saga-roadmap-20261103/Saga-voortgang.xlsx (rij-ID P18).",
       "sourceDescription": "Vervolg op aliases; verandert originele boekmetadata niet vanzelf."
     },
     {
