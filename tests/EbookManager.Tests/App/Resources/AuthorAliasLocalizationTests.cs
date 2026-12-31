@@ -12,6 +12,8 @@ public sealed class AuthorAliasLocalizationTests
     {
         var strings = XDocument.Load(Path.Combine(AppContext.BaseDirectory, "TestAssets", "Strings", $"AppResources{suffix}.resx"))
             .Descendants("data").ToDictionary(row => row.Attribute("name")!.Value, row => row.Element("value")!.Value);
+        strings["AuthorIncludeLinkedBooks"].Should().NotBeNullOrWhiteSpace().And.NotBe("AuthorIncludeLinkedBooks");
+        strings["Authors"].Should().NotBeNullOrWhiteSpace();
         string[] labels = ["Title", "Type", "Name", "Existing", "New", "Help", "Add", "Edit", "Open", "Remove",
             "Via", "ConfirmRemove", "RefreshFailed", "MergeBlocked", "DifferentBlocked"];
         foreach (var key in labels.Concat(Enum.GetNames<AliasResult>()).Concat(

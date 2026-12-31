@@ -82,8 +82,8 @@ public sealed partial class AuthorManagementViewModelTests
         public Task<AuthorProfile?> GetAsync(Guid id, CancellationToken token) => FailRead
             ? Task.FromException<AuthorProfile?>(new IOException("Cannot read"))
             : id == DelayedId ? Delayed! : Task.FromResult<AuthorProfile?>(Profile);
-        public Task<IReadOnlyList<AuthorBook>> ListBooksAsync(Guid id, int skip, int take, CancellationToken token) =>
-            Task.FromResult<IReadOnlyList<AuthorBook>>(AuthorBooks.OrderBy(book => book.Title).Skip(skip).Take(take).ToArray());
+        public Task<AuthorBookPage> ListBooksAsync(Guid id, bool includeLinked, int skip, int take, CancellationToken token) =>
+            Task.FromResult(new AuthorBookPage(AuthorBooks.OrderBy(book => book.Title).Skip(skip).Take(take).ToArray(), AuthorBooks.Count));
         public Task<AuthorProfileSaveStatus> SaveAsync(AuthorProfile original, AuthorProfile updated, CancellationToken token)
         {
             Profile = updated;

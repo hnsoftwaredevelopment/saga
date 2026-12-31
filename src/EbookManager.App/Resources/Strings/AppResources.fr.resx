@@ -1037,5 +1037,6 @@ Aucune donnée en conflit n’a été remplacée. Corrigez le problème de fichi
   <data name="AliasRefreshFailed" xml:space="preserve"><value>Enregistré. Rouvrez la gestion des auteurs pour actualiser la liste.</value></data>
   <data name="AliasMergeBlocked" xml:space="preserve"><value>Un profil à supprimer possède des alias. Dissociez-les ou conservez ce profil.</value></data>
   <data name="AliasDifferentBlocked" xml:space="preserve"><value>Vérifiez que les auteurs existent et ne sont pas liés par un alias.</value></data>
+  <data name="AuthorIncludeLinkedBooks" xml:space="preserve"><value>Afficher aussi les livres des auteurs liés</value></data>
 </root>
 

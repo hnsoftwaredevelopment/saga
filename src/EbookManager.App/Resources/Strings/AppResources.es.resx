@@ -1037,5 +1037,6 @@ No se sobrescribieron datos en conflicto. Resuelva el problema indicado del arch
   <data name="AliasRefreshFailed" xml:space="preserve"><value>Guardado. Vuelve a abrir la gestión de autores.</value></data>
   <data name="AliasMergeBlocked" xml:space="preserve"><value>Un perfil que se eliminaría tiene alias. Desvincúlalos o conserva ese perfil.</value></data>
   <data name="AliasDifferentBlocked" xml:space="preserve"><value>Comprueba que ambos autores existen y no están vinculados por un alias.</value></data>
+  <data name="AuthorIncludeLinkedBooks" xml:space="preserve"><value>Mostrar también los libros de los autores vinculados</value></data>
 </root>
 

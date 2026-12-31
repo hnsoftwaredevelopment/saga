@@ -34,7 +34,7 @@ public sealed partial class LibraryDbContextTests
         page.TotalCount.Should().Be(2);
         var author = page.Authors.Single(x => x.Name == "Primary Author");
         author.BookCount.Should().Be(1);
-        (await profiles.ListBooksAsync(author.Id, 0, 200, default)).Should().ContainSingle()
+        (await profiles.ListBooksAsync(author.Id, false, 0, 200, default)).Books.Should().ContainSingle()
             .Which.Id.Should().Be(first.Id);
         (await profiles.SearchAsync("coauthor", 0, 200, default)).Authors.Single().BookCount.Should().Be(1);
     }

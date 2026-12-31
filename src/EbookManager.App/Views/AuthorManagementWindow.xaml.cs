@@ -257,6 +257,9 @@ public partial class AuthorManagementWindow : Window
     private void DiscardClicked(object sender, RoutedEventArgs e) => viewModel.DiscardChanges();
     private void CloseClicked(object sender, RoutedEventArgs e) => Close();
     private async void MoreAuthorsClicked(object sender, RoutedEventArgs e) => await viewModel.SearchAsync(SearchBox.Text, append: true);
+    private async void LinkedBooksClicked(object sender, RoutedEventArgs e) =>
+        await viewModel.ShowLinkedBooksAsync(LinkedBooksToggle.IsChecked == true);
+
     private async void MoreBooksClicked(object sender, RoutedEventArgs e) => await viewModel.LoadMoreBooksAsync();
     private void RemovePhotoClicked(object sender, RoutedEventArgs e) => viewModel.RemovePhoto();
 

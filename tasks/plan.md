@@ -1,4 +1,12 @@
-# Milestone 66 — aliassen en pseudoniemen
+# Milestone 67 — gezamenlijke boekenlijst
+
+[P18 / KAN-278](https://hnsoftwaredevelopment.atlassian.net/browse/KAN-278) · Todo / Te testen
+
+- [x] KAN-514 selecteert unieke boeken vóór paginering met alle auteurs in boekvolgorde.
+- [x] KAN-515 biedt een schakelaar bij gekoppelde profielen en controleert concepten, hernoemen, ontkoppelen en profielwissels.
+- [ ] [Handmatige acceptatie](../docs/manual-tests/milestone-67-checklist.md) en expliciete toestemming voor de merge.
+
+## Historie — Milestone 66 — aliassen en pseudoniemen
 
 [Saga P17 / KAN-276](https://hnsoftwaredevelopment.atlassian.net/browse/KAN-276) is geaccepteerd op 30 december 2026. [PR #69](https://github.com/hnsoftwaredevelopment/saga/pull/69) is gemerged in [f62241b](https://github.com/hnsoftwaredevelopment/saga/commit/f62241b586f0340d3c1c1d9a3774bccf9857623b).
 

@@ -757,5 +757,6 @@ No conflicting data was overwritten. Resolve the reported file or OneDrive probl
   <data name="AliasRefreshFailed" xml:space="preserve"><value>Saved. Reopen author management to refresh the list.</value></data>
   <data name="AliasMergeBlocked" xml:space="preserve"><value>A profile that would be removed has aliases. Unlink them first or keep that profile.</value></data>
   <data name="AliasDifferentBlocked" xml:space="preserve"><value>Check that both authors still exist and are not linked by an alias.</value></data>
+  <data name="AuthorIncludeLinkedBooks" xml:space="preserve"><value>Also show books by linked authors</value></data>
 </root>
 

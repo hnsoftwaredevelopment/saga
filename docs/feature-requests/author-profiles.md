@@ -21,7 +21,7 @@ Saga stores authors and book-author links as library database entities. Mileston
 - Milestone 66 was [accepted](../manual-tests/milestone-66-checklist.md). Link an existing author by ID or register a standalone name. Both support aliases, pseudonyms and alternate spellings. Search returns the main profile and identifies the matching name. Linked profiles retain their own books, photos, websites and biographies.
 - A profile may belong to one main author. Resolve exclusions explicitly before linking. Unlink before changing owners or merging away a linked profile. Imports never turn a standalone name into a link automatically. To convert one, remove the standalone name and link the imported profile.
 - Show all books by the author in the active library.
-- Later: include books stored under linked aliases when showing an author's books.
+- Milestone 67 adds an optional combined list for explicitly linked profiles. Standalone names do not participate. [Acceptance checklist](../manual-tests/milestone-67-checklist.md).
 - Later: consider linking author variants as a separately specified feature. Implicit author merging is explicitly excluded.
 
 ## Initial Ideas

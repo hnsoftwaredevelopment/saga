@@ -56,7 +56,7 @@ public sealed class AuthorProfileFailureTests
             return Task.FromException<AuthorProfileSaveStatus>(new IOException("Write failed"));
         }
         public Task<AuthorPage> SearchAsync(string query, int skip, int take, CancellationToken token) => throw new NotSupportedException();
-        public Task<IReadOnlyList<AuthorBook>> ListBooksAsync(Guid id, int skip, int take, CancellationToken token) => throw new NotSupportedException();
+        public Task<AuthorBookPage> ListBooksAsync(Guid id, bool includeLinked, int skip, int take, CancellationToken token) => throw new NotSupportedException();
     }
 
     private sealed class RecordingPhotos : IAuthorPhotoStore

@@ -1037,5 +1037,6 @@ Nessun dato in conflitto è stato sovrascritto. Risolvi il problema segnalato re
   <data name="AliasRefreshFailed" xml:space="preserve"><value>Salvato. Riapri la gestione degli autori per aggiornare la lista.</value></data>
   <data name="AliasMergeBlocked" xml:space="preserve"><value>Un profilo da eliminare ha alias. Scollegali prima o conserva il profilo.</value></data>
   <data name="AliasDifferentBlocked" xml:space="preserve"><value>Verifica che gli autori esistano e non siano collegati tramite alias.</value></data>
+  <data name="AuthorIncludeLinkedBooks" xml:space="preserve"><value>Mostra anche i libri degli autori collegati</value></data>
 </root>
 

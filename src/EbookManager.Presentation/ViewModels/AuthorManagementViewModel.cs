@@ -23,6 +23,9 @@ public sealed partial class AuthorManagementViewModel(
     [ObservableProperty] private IReadOnlyList<AuthorBook> books = [];
     [ObservableProperty] private int totalAuthors;
     [ObservableProperty] private int totalBooks;
+    private const int BookPageSize = 200;
+    public bool IncludeLinkedBooks { get; private set; }
+    public bool HasLinkedProfiles => Aliases.Any(a => a.Destination.HasValue);
     [ObservableProperty] private string name = "";
     [ObservableProperty] private string biography = "";
     [ObservableProperty] private string website = "";
@@ -105,8 +108,7 @@ public sealed partial class AuthorManagementViewModel(
         IsBusy = true;
         original = null;
         Aliases = [];
-        Books = [];
-        TotalBooks = 0;
+        SetBookPage(new([], 0), false);
         ApplyProfile(null);
         RenameWarnings = [];
         SetStatus("", false);
@@ -114,7 +116,7 @@ public sealed partial class AuthorManagementViewModel(
         {
             var profile = await Task.Run(() => repository.GetAsync(author.Id, lifetime.Token), lifetime.Token);
             var links = await ReadAliasesAsync(author.Id);
-            var authorBooks = await Task.Run(() => repository.ListBooksAsync(author.Id, 0, 200, lifetime.Token), lifetime.Token);
+            var authorBooks = await ReadBookPageAsync(author.Id, false);
             byte[]? photo = null;
             var photoFailed = false;
             if (profile?.PhotoRelativePath is not null)
@@ -126,8 +128,7 @@ public sealed partial class AuthorManagementViewModel(
             if (disposed || version != selectionVersion) return;
             original = profile;
             Aliases = links;
-            Books = authorBooks;
-            TotalBooks = author.BookCount;
+            SetBookPage(authorBooks, false);
             ApplyProfile(photo);
             if (profile is null) SetStatus("AuthorProfileConflict", true);
             else if (photoFailed) SetStatus("AuthorPhotoLoadFailed", true);
@@ -137,23 +138,70 @@ public sealed partial class AuthorManagementViewModel(
         finally { if (!disposed && version == selectionVersion) IsBusy = false; }
     }
 
-    public async Task LoadMoreBooksAsync()
+    private Task<AuthorBookPage> ReadBookPageAsync(Guid id, bool includeLinked, int skip = 0) =>
+        Task.Run(() => repository.ListBooksAsync(id, includeLinked, skip, BookPageSize, lifetime.Token), lifetime.Token);
+
+    private void SetBookPage(AuthorBookPage page, bool includeLinked, bool append = false)
     {
-        if (!CanEdit || !HasMoreBooks) return;
+        IncludeLinkedBooks = includeLinked;
+        Books = append ? Books.Concat(page.Books).ToArray() : page.Books;
+        TotalBooks = page.TotalCount;
+        OnPropertyChanged(nameof(IncludeLinkedBooks));
+        OnPropertyChanged(nameof(HasMoreBooks));
+    }
+
+    public Task LoadMoreBooksAsync() => LoadBooksAsync(IncludeLinkedBooks, true);
+    public Task ShowLinkedBooksAsync(bool includeLinked) => LoadBooksAsync(includeLinked, false);
+
+    private async Task LoadBooksAsync(bool includeLinked, bool append)
+    {
+        if (!CanEdit || (append && !HasMoreBooks) || (includeLinked && !HasLinkedProfiles)) return;
+        var id = original!.Id;
+        var version = selectionVersion;
         IsBusy = true;
         try
         {
-            var page = await Task.Run(() => repository.ListBooksAsync(original!.Id, Books.Count, 200, lifetime.Token), lifetime.Token);
-            if (!disposed)
-            {
-                Books = Books.Concat(page).ToArray();
-                if (page.Count < 200) TotalBooks = Books.Count;
-                OnPropertyChanged(nameof(HasMoreBooks));
-            }
+            var page = await ReadBookPageAsync(id, includeLinked, append ? Books.Count : 0);
+            if (!disposed && version == selectionVersion) SetBookPage(page, includeLinked, append);
         }
         catch (OperationCanceledException) { }
-        catch (Exception) { if (!disposed) SetStatus("AuthorProfileLoadFailed", true); }
-        finally { if (!disposed) IsBusy = false; }
+        catch (Exception)
+        {
+            if (!disposed && version == selectionVersion) SetStatus("AuthorProfileLoadFailed", true);
+        }
+        finally
+        {
+            if (!disposed && version == selectionVersion)
+            {
+                // Restore the one-way checkbox binding if reading the requested scope failed.
+                if (includeLinked != IncludeLinkedBooks) OnPropertyChanged(nameof(IncludeLinkedBooks));
+                IsBusy = false;
+            }
+        }
+    }
+
+    // After a committed change stale credits must not remain visible if the refresh fails.
+    private async Task RefreshAuthorBooksAsync(Guid id, bool retainLoadedPages = false)
+    {
+        var requested = retainLoadedPages ? Books.Count : BookPageSize;
+        var includeLinked = IncludeLinkedBooks;
+        SetBookPage(new([], 0), false);
+        Aliases = [];
+        Aliases = await ReadAliasesAsync(id);
+        includeLinked &= HasLinkedProfiles;
+        var page = await ReadBookPageAsync(id, includeLinked);
+        if (requested > page.Books.Count && page.Books.Count < page.TotalCount)
+        {
+            var loaded = page.Books.ToList();
+            while (loaded.Count < Math.Min(requested, page.TotalCount))
+            {
+                var next = await ReadBookPageAsync(id, includeLinked, loaded.Count);
+                if (next.Books.Count == 0) break;
+                loaded.AddRange(next.Books);
+            }
+            page = page with { Books = loaded };
+        }
+        SetBookPage(page, includeLinked);
     }
 
     public void SetPhoto(byte[] jpeg)
