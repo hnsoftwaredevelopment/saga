@@ -17,6 +17,7 @@ using EbookManager.Presentation.ViewModels;
 using Microsoft.Extensions.DependencyInjection;
 using Syncfusion.Licensing;
 using System.Globalization;
+using System.IO;
 using System.Net.Http;
 using System.Reflection;
 
@@ -70,6 +71,9 @@ public partial class App : System.Windows.Application
                 localizationService.GetString("LoadingLibrary"));
             await mainWindow.LoadInitialLibraryAsync();
 
+#if SAGA_TEST_RELEASE
+            mainWindow.Title += " (Test)";
+#endif
             MainWindow = mainWindow;
             MainWindow.Show();
             splash.CloseSplash();
@@ -105,7 +109,15 @@ public partial class App : System.Windows.Application
     {
         var services = new ServiceCollection();
 
+#if SAGA_TEST_RELEASE
+        // The release verifier uses a disposable, isolated Windows profile directory.
+        var settings = Guid.TryParseExact(Environment.GetEnvironmentVariable("SAGA_VERIFY_ID"), "N", out var id)
+            ? Path.Combine(Path.GetTempPath(), $"Saga-{id:N}")
+            : Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "Saga-Test");
+        services.AddSingleton<IAppSettingsStore>(new JsonAppSettingsStore(settings));
+#else
         services.AddSingleton<IAppSettingsStore, JsonAppSettingsStore>();
+#endif
         services.AddSingleton<CurrentLibrary>();
         services.AddSingleton<LibraryDbContextFactory>();
         services.AddSingleton<ILibraryStorageMigrator, LibraryStorageMigrator>();
@@ -229,6 +241,14 @@ public partial class App : System.Windows.Application
 
     private static void RegisterSyncfusionLicense()
     {
+#if SAGA_TEST_RELEASE
+        using var resource = typeof(App).Assembly.GetManifestResourceStream("Saga.Registration")
+            ?? throw new InvalidOperationException("Missing Syncfusion registration.");
+        using var reader = new StreamReader(resource);
+        SyncfusionLicenseProvider.RegisterLicense(reader.ReadToEnd().Trim());
+        if (!SyncfusionLicenseProvider.ValidateLicense(Syncfusion.Licensing.Platform.WPF, out _))
+            throw new InvalidOperationException("Invalid Syncfusion registration.");
+#else
         var licenseKey = SyncfusionLicenseKeyResolver.ResolveFromEnvironmentAndLocalFiles();
         if (string.IsNullOrWhiteSpace(licenseKey))
         {
@@ -236,6 +256,7 @@ public partial class App : System.Windows.Application
         }
 
         SyncfusionLicenseProvider.RegisterLicense(licenseKey);
+#endif
     }
 
     private static string GetVersionNumber()

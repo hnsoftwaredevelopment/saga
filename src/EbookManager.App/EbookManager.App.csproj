@@ -29,4 +29,10 @@
 	  <PackageReference Include="Syncfusion.SfInput.WPF" />
 	  <PackageReference Include="Microsoft.Extensions.DependencyInjection" />
   </ItemGroup>
+  <PropertyGroup Condition="'$(SagaTestRelease)' == 'true'">
+    <DefineConstants>$(DefineConstants);SAGA_TEST_RELEASE</DefineConstants>
+  </PropertyGroup>
+  <ItemGroup Condition="'$(SagaTestRelease)' == 'true'">
+    <EmbeddedResource Include="$(SagaRegistrationFile)" LogicalName="Saga.Registration" />
+  </ItemGroup>
 </Project>

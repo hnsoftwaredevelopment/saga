@@ -1,0 +1,5 @@
+Saga · Windows x64 · Testversie / Test build / Testversion
+
+NL — Beheer e-books, series en auteurs. Gebruik een kopie van je bibliotheek. Saga kan deze automatisch bijwerken. Terugzetten vereist een back-up.
+EN — Manage e-books, series and authors. Use a copy of your library. Saga may upgrade it automatically. Restoring an older version requires a backup.
+DE — E-Books, Reihen und Autoren verwalten. Verwenden Sie eine Kopie Ihrer Bibliothek. Saga kann sie automatisch aktualisieren. Für die Rückkehr zur vorherigen Version benötigen Sie eine Sicherung.

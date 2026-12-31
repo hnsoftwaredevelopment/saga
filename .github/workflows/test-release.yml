@@ -1,0 +1,80 @@
+name: Saga Windows test release
+on:
+  workflow_dispatch:
+    inputs:
+      approved_sha:
+        description: Approved main commit (40 hex characters)
+        required: true
+        type: string
+      approved_version:
+        description: Approved notes version (yyyy.M.d.sequence, blank for automatic dry run)
+        required: false
+        type: string
+      publish:
+        description: Publish approved GitHub pre-release
+        type: boolean
+        default: false
+
+concurrency:
+  group: saga-test-release
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  package:
+    if: github.ref == 'refs/heads/main'
+    runs-on: windows-latest
+    timeout-minutes: 35
+    permissions:
+      contents: write
+    defaults:
+      run:
+        shell: pwsh
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 10.0.x
+      - name: Check approved source and compute version
+        env:
+          SHA: ${{ inputs.approved_sha }}
+          APPROVED: ${{ inputs.approved_version }}
+          PUBLISH: ${{ inputs.publish }}
+        run: |
+          if ($env:SHA -cne $env:GITHUB_SHA) { throw 'Unexpected source revision' }
+          if (!$env:APPROVED -and $env:PUBLISH -eq 'false') { $env:APPROVED = ./build/Get-TestVersion.ps1 }
+          if ($env:APPROVED -notmatch '^\d{4}\.\d{1,2}\.\d{1,2}\.\d{1,5}$') { throw 'Invalid version' }
+          $date = [datetime]::ParseExact(($env:APPROVED -replace '\.\d+$',''),'yyyy.M.d',[cultureinfo]::InvariantCulture)
+          $version = ./build/Get-TestVersion.ps1 -Date $date
+          if ($version -ne $env:APPROVED) { throw "Expected $version. Check approved notes." }
+          "SAGA_VERSION=$version" >> $env:GITHUB_ENV
+      - name: Automated tests
+        run: dotnet test EbookManager.sln -c Release "-p:SagaDailyBuildVersion=$env:SAGA_VERSION"
+      - name: WPF smoke tests
+        run: |
+          dotnet build tests/EbookManager.WpfSmokeTests -c Release "-p:SagaDailyBuildVersion=$env:SAGA_VERSION"
+          if ($LASTEXITCODE) { exit 1 }
+          & .build/artifacts/bin/EbookManager.WpfSmokeTests/release/EbookManager.WpfSmokeTests.exe
+          exit $LASTEXITCODE
+      - name: Build self-contained executable and checksum
+        env:
+          SYNCFUSION_LICENSE_KEY: ${{ secrets.SYNCFUSION_LICENSE_KEY }}
+        run: ./build/Publish-Test.ps1 -Version $env:SAGA_VERSION
+      - name: Launch package with isolated settings and SQLite
+        run: ./build/Test-Package.ps1 -Exe "Builds/Publish/$env:SAGA_VERSION/Saga-Test-$env:SAGA_VERSION-win-x64.exe"
+      - name: Publish only as a pre-release
+        if: inputs.publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $v = $env:SAGA_VERSION
+          $exe = "Builds/Publish/$v/Saga-Test-$v-win-x64.exe"
+          gh release create "v$v" $exe "$exe.sha256" --target $env:GITHUB_SHA --prerelease --latest=false --title "Saga $v (Test)" --notes-file build/test-notes.txt
+          if ($LASTEXITCODE) { exit 1 }
+          $status = gh release view "v$v" --json isPrerelease,isDraft | ConvertFrom-Json
+          if (!$status.isPrerelease -or $status.isDraft) { throw 'Unexpected release state' }

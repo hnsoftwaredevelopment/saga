@@ -8,9 +8,9 @@
           BeforeTargets="CoreCompile"
           Condition="'$(DesignTimeBuild)' != 'true'">
     <MakeDir Directories="$(MSBuildThisFileDirectory).build" />
-    <Exec Command="powershell -NoProfile -ExecutionPolicy Bypass -File &quot;$(MSBuildThisFileDirectory)build\Set-SagaBuildVersion.ps1&quot; -StateFile &quot;$(SagaBuildVersionStateFile)&quot;"
+    <Exec Condition="'$(SagaDailyBuildVersion)' == ''" Command="powershell -NoProfile -ExecutionPolicy Bypass -File &quot;$(MSBuildThisFileDirectory)build\Set-SagaBuildVersion.ps1&quot; -StateFile &quot;$(SagaBuildVersionStateFile)&quot;"
           StandardOutputImportance="Low" />
-    <ReadLinesFromFile File="$(SagaBuildVersionStateFile)">
+    <ReadLinesFromFile Condition="'$(SagaDailyBuildVersion)' == ''" File="$(SagaBuildVersionStateFile)">
       <Output TaskParameter="Lines" PropertyName="SagaDailyBuildVersion" />
     </ReadLinesFromFile>
     <PropertyGroup>
